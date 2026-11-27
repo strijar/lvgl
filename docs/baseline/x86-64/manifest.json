@@ -1,0 +1,60 @@
+{
+  "upstream_commit": "85aa60d18b3d5e5588d7b247abf90198f07c8a63",
+  "host": "Linux-5.15.0-139-generic-x86_64-with-glibc2.29",
+  "compiler": "cc (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0",
+  "cmake": "cmake version 4.2.2",
+  "configuration": {
+    "CMAKE_BUILD_TYPE": "Release",
+    "CMAKE_CXX_FLAGS_RELEASE": "-O3 -DNDEBUG",
+    "CMAKE_C_FLAGS": "",
+    "CMAKE_C_FLAGS_RELEASE": "-O3 -DNDEBUG",
+    "CMAKE_EXE_LINKER_FLAGS": "",
+    "LACON_FREETYPE": "OFF",
+    "LACON_HEIGHT": "480",
+    "LACON_LVGL_SOURCE": "${SOURCE}",
+    "LACON_NEON": "OFF",
+    "LACON_PLATFORM": "sdl",
+    "LACON_SANITIZE": "OFF",
+    "LACON_WIDTH": "800",
+    "LACON_PLATFORM-STRINGS": "sdl;fbdev;minimal"
+  },
+  "archive_bytes": 2458970,
+  "archive_sections": {
+    "text": 997746,
+    "data": 3552,
+    "bss": 22
+  },
+  "lv_conf_sha256": "676a0dad8c091b3eda0da41e397eb12b7f1d735e33c8c519325baf9714cb8603",
+  "assets": {
+    "checker.png": "fdebb576dd59da9471de0b99d110ce3bdf9fa016e88f23bedaea56bdc7e8766e",
+    "checker.bin": "44ab2b310c038d3a05480c717dd4f3571fa36dd8e6317626115f1e67c6cc57b8",
+    ".gitignore": "1f0ad8bf75b114fbb73ad008410c3161f371727babe670c161298d529b28c852",
+    "README.md": "7000e568bd1d9d4bd4c8abb932fac9bedf65c6e9762f2865e9fada1cae19aebe"
+  },
+  "executed": true,
+  "executable_bytes": 1112232,
+  "command": [
+    "${BUILD}/playground/lacon_playground",
+    "--all",
+    "--frames",
+    "300",
+    "--output",
+    "${OUTPUT}"
+  ],
+  "SDL_VIDEODRIVER": "dummy",
+  "sdl_version": "2.0.10",
+  "simulated_tick_ms": 20,
+  "frames_per_scene": 300,
+  "images": {
+    "scene-00.png": "d4ec6f5aa529055648e0e04842253c9268320c6449cff110ebf372e06f7fee30",
+    "scene-01.png": "6aac762a89371ae1d3ee3823745e239f8dd75df39ccf4c14eddbe882f30a1c96",
+    "scene-02.png": "9b1585c874fc003250b5720f6a11b7bd265578da22e03b4d6143f9fe7b9d08d3",
+    "scene-03.png": "b6f1f8c739d71fe5cf96088bec9a70e8eb6bda0a8b666da7e314d7a9f4104471",
+    "scene-04.png": "ae911a466aee4e62351b6b4667d9c4a6abcdcf2d01491b524eed2ec10e59f7fa",
+    "scene-05.png": "bac3416649b9243c53dc4e7aa3444e7191335ac0acea8928ce10be079d5fe4e2",
+    "scene-06.png": "e909a41003e640337f18f943c0944ba40be2275c49964b62b960060a04bb45a6",
+    "scene-07.png": "8c8b5c6d847e71f36aba8c1433f78ac1a832a40ad7eabdbfa029bf40c7c4022c",
+    "scene-08.png": "f81f134b8aafc28bc69750c370b6ce66b7111056b5d62d6045aa626195535b72",
+    "scene-09.png": "a37d632466df9ae360f67a898e2887fac11c348bd0f041fe963d266195254896"
+  }
+}

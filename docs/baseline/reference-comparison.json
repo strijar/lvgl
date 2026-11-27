@@ -1,0 +1,19 @@
+{
+  "reference_commit": "85aa60d18b3d5e5588d7b247abf90198f07c8a63",
+  "reference_source": "${LVGL_SOURCE}",
+  "configuration_sha256": "676a0dad8c091b3eda0da41e397eb12b7f1d735e33c8c519325baf9714cb8603",
+  "comparison": "Identical PNG bytes (same encoder, no timestamps); therefore identical RGBA pixels. XRGB unused byte normalized to alpha 255.",
+  "images": {
+    "scene-00.png": "d4ec6f5aa529055648e0e04842253c9268320c6449cff110ebf372e06f7fee30",
+    "scene-01.png": "6aac762a89371ae1d3ee3823745e239f8dd75df39ccf4c14eddbe882f30a1c96",
+    "scene-02.png": "9b1585c874fc003250b5720f6a11b7bd265578da22e03b4d6143f9fe7b9d08d3",
+    "scene-03.png": "b6f1f8c739d71fe5cf96088bec9a70e8eb6bda0a8b666da7e314d7a9f4104471",
+    "scene-04.png": "ae911a466aee4e62351b6b4667d9c4a6abcdcf2d01491b524eed2ec10e59f7fa",
+    "scene-05.png": "bac3416649b9243c53dc4e7aa3444e7191335ac0acea8928ce10be079d5fe4e2",
+    "scene-06.png": "e909a41003e640337f18f943c0944ba40be2275c49964b62b960060a04bb45a6",
+    "scene-07.png": "8c8b5c6d847e71f36aba8c1433f78ac1a832a40ad7eabdbfa029bf40c7c4022c",
+    "scene-08.png": "f81f134b8aafc28bc69750c370b6ce66b7111056b5d62d6045aa626195535b72",
+    "scene-09.png": "a37d632466df9ae360f67a898e2887fac11c348bd0f041fe963d266195254896"
+  },
+  "matched": 10
+}

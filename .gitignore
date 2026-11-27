@@ -21,3 +21,18 @@ config.h
 defconfig
 env/*
 docs-venv
+
+# Local Lacon builds, toolchain settings and credentials
+/build-*/
+/cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+*.a
+*.so
+*.so.*
+*.pyc
+.cache/
+.env
+.env.*
+*.local.cmake
+CMakeUserPresets.json

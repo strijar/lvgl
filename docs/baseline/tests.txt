@@ -1,0 +1,9 @@
+2026-11-27
+Release SDL CTest, 800x480, 40 ticks x 10 scenes: PASS
+Release SDL self-test, 1024x600: PASS
+Debug ASan + UBSan + LeakSanitizer, self-test with snapshots: PASS
+Allocator teardown live=0 failures=0
+Minimal static C link/init/display/label/deinit: PASS
+ARMv7/NEON/fbdev cross-build: PASS; hardware NOT RUN
+Original commit comparison, 300 ticks x 10 scenes: 10/10 PNG identical
+Visible desktop window and optional FreeType: NOT TESTED
