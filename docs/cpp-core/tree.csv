@@ -1,0 +1,4 @@
+shape,nodes,array_size,list_size,array_usable_bytes,list_usable_bytes,array_realloc_calls,list_realloc_calls,array_index_steps,list_index_steps
+star,1024,80,104,98408,106544,1023,0,1023,523776
+binary,1024,80,104,102528,106496,1023,0,1023,1534
+chain,1024,80,104,114664,106496,1023,0,1023,1023

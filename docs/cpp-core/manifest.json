@@ -1,0 +1,46 @@
+{
+  "host": "x86-64 AMD Ryzen 7 3800X; Linux 5.15.0-139-generic",
+  "compiler": "c++ (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0",
+  "cpp_flags": "-std=c++17 -O3 -DNDEBUG -fno-exceptions -fno-rtti -ffunction-sections -fdata-sections",
+  "link_flags": "--gc-sections",
+  "reference_commit": "85aa60d18b3d5e5588d7b247abf90198f07c8a63",
+  "baseline_tag": "lacon-baseline-c",
+  "libraries": {
+    "native_objects": {
+      "archive_bytes": 50816,
+      "text_data_bss": [
+        15295,
+        224,
+        2
+      ]
+    },
+    "retained_c_renderer": {
+      "archive_bytes": 1729002,
+      "text_data_bss": [
+        665277,
+        1072,
+        1052
+      ]
+    },
+    "c_reference": {
+      "archive_bytes": 2410902,
+      "text_data_bss": [
+        982704,
+        3512,
+        13
+      ]
+    }
+  },
+  "native_config_sha256": "64037ef2b4507dc798f248bbc7315f4242330b0dbae403c6893fa0e0c48b7d09",
+  "reference_config_sha256": "5f184749a62373d56a834ce4108d9055cb846ae8e9c1bfe741c139747901cc6f",
+  "sizeof": {
+    "Object": 80,
+    "Label": 88,
+    "Button": 80,
+    "Image": 88
+  },
+  "tree_usable_bytes": 944,
+  "tree_allocations": 11,
+  "tree_reallocations": 8,
+  "arm": "Cortex-A9 NEON core cross-build GCC 12.3.0; not executed"
+}

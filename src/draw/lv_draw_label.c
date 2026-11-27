@@ -216,7 +216,9 @@ void lv_draw_label_iterate_characters(lv_draw_task_t * t, const lv_draw_label_ds
                                       const lv_area_t * coords,
                                       lv_draw_glyph_cb_t cb)
 {
+#if !defined(LACON_CPP_CORE) || !LACON_CPP_CORE
     lv_draw_dsc_base_t * base_dsc = t->draw_dsc;
+#endif
     const lv_font_t * font = dsc->font;
     int32_t w;
 
@@ -235,10 +237,13 @@ void lv_draw_label_iterate_characters(lv_draw_task_t * t, const lv_draw_label_ds
     }
     else {
         /*If EXPAND is enabled then not limit the text's width to the object's width*/
+#if !defined(LACON_CPP_CORE) || !LACON_CPP_CORE
         if(base_dsc->obj && !lv_obj_has_flag(base_dsc->obj, LV_OBJ_FLAG_SEND_DRAW_TASK_EVENTS)) {
             w = dsc->text_size.x;
         }
-        else {
+        else
+#endif
+        {
             lv_text_attributes_t attributes = {0};
 
             attributes.letter_space = dsc->letter_space;
