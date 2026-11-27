@@ -1,0 +1,17 @@
+{
+  "reference_commit": "85aa60d18b3d5e5588d7b247abf90198f07c8a63",
+  "frames_per_scene": 40,
+  "exact_png_matches": 10,
+  "images": {
+    "scene-00.png": "6f53224c7c4bcc825ab721a3c7eb3aa724c8b23c0b2df651a0e2fc72effb8c9d",
+    "scene-01.png": "6aac762a89371ae1d3ee3823745e239f8dd75df39ccf4c14eddbe882f30a1c96",
+    "scene-02.png": "9b1585c874fc003250b5720f6a11b7bd265578da22e03b4d6143f9fe7b9d08d3",
+    "scene-03.png": "ff031364b7685fc8850a805e6e5fabefd0b17b7dd18faca2a54998b2c6c0559f",
+    "scene-04.png": "82db22d89174fa6ce824970f8eb679b07a8896cb8171810a349b65b284040ea1",
+    "scene-05.png": "bac3416649b9243c53dc4e7aa3444e7191335ac0acea8928ce10be079d5fe4e2",
+    "scene-06.png": "fe9961fb3a91eb7068ee596077ed260f30a40beeacfd59c59010de9f664ab462",
+    "scene-07.png": "04f3c88a38258f2fe49c2345db4b8e6684f97205c96e53df250c30bd70482c6b",
+    "scene-08.png": "f81f134b8aafc28bc69750c370b6ce66b7111056b5d62d6045aa626195535b72",
+    "scene-09.png": "a37d632466df9ae360f67a898e2887fac11c348bd0f041fe963d266195254896"
+  }
+}

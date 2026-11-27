@@ -1,0 +1,89 @@
+{
+  "base_commit": "d1b4c784c0b58360592aa380cdba1a4852a89d88",
+  "source_sha256": {
+    "cpp_core/CMakeLists.txt": "f0fc80f7615293f1b3f1f018f442e39ed22f7e98db0b73ed202051992970faf5",
+    "cpp_core/allocation.c": "43713032b66c5b2e03ac2360d6d8e14a8b7e767fbfa07fd1ff9db6864b3dbd68",
+    "cpp_core/allocation.h": "c819f098aa730b6caf5cc5c0c731ddd8e6e4217ae5c7a92b53f7fc09cb32bf19",
+    "cpp_core/boundary_probe.c": "8e87c46b5791837d35c9b0c18b573415169ab21eb0fdc060259fff80b8868239",
+    "cpp_core/capture.h": "12c614057ca382f1f9d800d2e42928906eb8777a1487a8e51664d456935d9613",
+    "cpp_core/compare.py": "2f14c9ae10a1c2b9e0b008482d0cd5426f51588f62f84e412c11bae8338a450f",
+    "cpp_core/creation_rejection.cpp": "3d3a74f663fa8d9c0bf0bce7d402366012402ad265c8f6075c28a64f2df745f7",
+    "cpp_core/draw_task_probe.cpp": "16c1a17c9f7f2fea5522f421a430b929a3f579d31ff92713fc1d3309f969ea99",
+    "cpp_core/fixture.h": "4f9aea1696dc1342d440996baf3f396144253c5e31fd85b89ca1dffe2a881de1",
+    "cpp_core/lacon.h": "751c2a02cba1bff737f67bacfd48b9645bcedf1204d11a1b515573c1a8f15311",
+    "cpp_core/object.cpp": "03f30415d821797b57dfbef59cfa6fb4f7c911484bf3c99b63955adfd0f45b79",
+    "cpp_core/playground.cpp": "e0f2408fea8044c41bfea536e9a26b70d625c7c8238965202d6305ae74b5055d",
+    "cpp_core/reference/CMakeLists.txt": "cbd4029cd3a4f7a4353ec6106ee6f2c18a33fb56a8c870b037514c4b1ee16797",
+    "cpp_core/reference/reference.c": "610753b2bbe6768877d2b66d0249a1e9cbf4bf96b4e5c70577d614439ac63a59",
+    "cpp_core/runtime.c": "325a2ba97e43c0ecf3aaad66872de7cffd4e5b82af8febfa5a85d9a194382e50",
+    "cpp_core/runtime.h": "36f28525f686c85dcfe7e68b142865a8de5dbfbdb62baa0e867d90a825333d2c",
+    "cpp_core/sdl_lifetime_probe.c": "b3df90e89d266fbc2481238238fbe15903aab6588972e49d1765962cd7011300",
+    "cpp_core/tree_experiment.cpp": "65fab1d8b8ecd18cd8ecb1d55e00cbf0b764757596577c2e2f86e7f06b33ff8d",
+    "src/draw/lv_draw.c": "06061a7d8bfb5c38f53f0e98486aff04452f9d875674d8c53591dd67d650c188",
+    "src/draw/lv_draw_label.c": "0c7a54f662aa605b888fb7bfc52408b13445e5cae4287089559dbcc7233d9b85",
+    "src/draw/lv_draw_mask.c": "91b8ab13042f901c3ad676db2664553a518d887d4a5a7405c0e14b94fc87ce97",
+    "baseline/lv_conf.h.in": "fb5cd6258c8ead18fab1b653432bae9a13af39229f132a2c5a2fd255c3db340c",
+    "baseline/CMakeLists.txt": "6d3a41649d8af03a7b15a930f43d602c5740f64866dd36b31bbf51dc9d5a3203",
+    "baseline/UPSTREAM_COMMIT": "0d46830b5c5b62410ea9b209decf92633409ad0be94d4e02cc7d001d0c58c44c"
+  },
+  "host": "x86_64 Linux 6.4.0-150600.23.25-default",
+  "compiler": "gcc-12 (SUSE Linux) 12.3.0",
+  "cmake": "3.28.3",
+  "ninja": "1.10.0",
+  "sdl2": "2.28.5",
+  "python": "3.11.15",
+  "libc": "glibc 2.38",
+  "build_type": "Release",
+  "cpp_flags": "-std=c++17 -O3 -DNDEBUG -fno-exceptions -fno-rtti -ffunction-sections -fdata-sections",
+  "link_flags": "--gc-sections",
+  "reference_commit": "85aa60d18b3d5e5588d7b247abf90198f07c8a63",
+  "native_config_sha256": "64037ef2b4507dc798f248bbc7315f4242330b0dbae403c6893fa0e0c48b7d09",
+  "reference_config_sha256": "5f184749a62373d56a834ce4108d9055cb846ae8e9c1bfe741c139747901cc6f",
+  "libraries": {
+    "native_objects": {
+      "archive_bytes": 43754,
+      "text_data_bss": [
+        14025,
+        0,
+        2
+      ]
+    },
+    "retained_c_renderer": {
+      "archive_bytes": 1572812,
+      "text_data_bss": [
+        630058,
+        8,
+        1964
+      ]
+    },
+    "c_reference": {
+      "archive_bytes": 2196054,
+      "text_data_bss": [
+        939249,
+        184,
+        917
+      ]
+    }
+  },
+  "sizeof": {
+    "Object": 80,
+    "Label": 88,
+    "Button": 80,
+    "Image": 88
+  },
+  "tree_usable_bytes": 960,
+  "tree_allocations": 11,
+  "tree_reallocations": 8,
+  "allocator_live_after_deinit": 0,
+  "release_ctest": "6/6 PASS",
+  "core_without_sdl_ctest": "4/4 PASS",
+  "baseline_ctest": "1/1 PASS",
+  "baseline_png_comparison": "10/10 exact matches, 40 frames/scene",
+  "asan_ubsan_lsan_without_sdl_init": "5/5 PASS and UI/hook capture PASS outside ptrace sandbox",
+  "sdl_asan_ubsan_detect_leaks_0": "1/1 PASS",
+  "sdl_lsan": "External failure: 2942 bytes / 34 allocations reproduced without Lacon; explicit libdbus shutdown in diagnostic eliminates leak",
+  "exact_comparison": "3 UI + 1 task hook scene: PNG and normalized raw RGBA; actual SW execution/hook traces equal",
+  "sanitizer_capture": "4/4 PNG and raw equal to Release",
+  "arm": "Cortex-A9 NEON core/probes cross-build GCC Linaro 11.3.1 PASS; not executed",
+  "visible_sdl": "not tested; dummy driver"
+}

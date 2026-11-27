@@ -1,36 +1,36 @@
 # Текущее состояние Lacon
 
-Обновлено: 2026-11-27. Ветка `lacon`. Этап 1 принят; этап 2 — рабочий эксперимент, WIP. По заданию пользователя сверка возобновлена на другом рабочем месте.
+Обновлено: 2026-11-27. Ветка `lacon`. Этап 1 принят; **этап 2 завершён как узкий эксперимент Object → C draw pipeline**. Следующие этапы не начаты.
 
-## Сделано
+## Реализовано
 
-- Нативные C++17 Object/Label/Button/Image, минимальные Display/Style/Event, parent ownership и массив детей; без lv_obj_t и второго дерева. Ограниченная адаптация refresh/layers поверх C renderer; три условные границы draw, raster/blend не переписаны.
-- Сверены WIP `19bea0d5d`, исходники и отчёт. Исправлен abort при отказе создания в callback/draw: деструктор допускает rollback неприкреплённого объекта, сохраняя запрет удаления опубликованного. Добавлен тест всех четырёх классов и пользовательского наследника, работающий без SDL.
-- Актуализированы README, CPP_CORE, ARCHITECTURE и TODO. Новые измерения и логи — `docs/cpp-core/recheck/`; старые сохранены как исторический снимок. PNG-эталоны не изменены.
-- Локальный тег `lacon-baseline-c` указывает на `9f5a681c9`. Push не выполнялся.
+- Нативные C++17 Object/Label/Button/Image, минимальные Display/Style/Event, parent ownership и массив детей; без lv_obj_t внутри объектов и второго дерева. Ограниченный refresh/layers поверх сохранённых C raster/blend/font/decoder.
+- Virtual drawTaskAdded через scoped C callback/context, до dispatch под исходным task_running guard. Проверены изменение label descriptor, id1/id2/layer, дополнительная подпись из временного текста и отсутствие рекурсивного hook. Нет новой аллокации на dispatch или увеличения sizeof Object.
+- Общий native/upstream fixture проверяет фактический порядок SW исполнения и trace hook. Comparison сравнивает PNG и нормализованные raw RGBA (unused XRGB → alpha 255, без padding).
+- Исправление rollback создания из предыдущего коммита сохранено. Новый `--test --headless` проверяет все UI-сцены без SDL_Init; обычный SDL event-queue тест остаётся отдельным.
+- Документы согласованы; окончательные source hashes, размеры, CPU/RAM наблюдения, trace, изображения и логи — `docs/cpp-core/final/`. Исторические снимки и старые PNG не перезаписаны.
 
-## Проверки
+## Итоговые проверки
 
-Host: Linux x86-64, GCC 12.3.0 (SUSE), glibc 2.38, CMake 3.28.3, Ninja 1.10.0, SDL2 2.28.5, Python 3.11.15. Системные c++ 7.5 и python3 3.6 не использованы для итоговых результатов. SDL2-devel стал доступен после согласования установки; агентский sudo не смог запросить пароль.
+Host: Linux x86-64, GCC 12.3.0 (SUSE), glibc 2.38, CMake 3.28.3, Ninja 1.10.0, SDL2 2.28.5, Python 3.11.15. Явные gcc-12/g++-12 и python3.11: системные defaults старее.
 
-- Release CTest: SDL 4/4, ядро без SDL 3/3, C baseline 1/1 PASS.
-- Native vs внешний исходный LVGL `85aa60d18`: 3/3 PNG совпадают точно, original object-model symbols отсутствуют. Release и sanitizer PNG также совпали с эталонами в Git.
-- Ядро без SDL: ASan/UBSan/LSan 3/3 PASS вне sandbox. SDL ASan/UBSan с `detect_leaks=0`: 4/4 и capture PASS.
-- **Полный SDL LSan FAIL:** 2942 bytes / 34 allocations из SDL_Init; минимальные SDL_Init/SDL_Quit без Lacon воспроизводят тот же сбой. Конкретный динамический модуль не установлен. Логи и reproducer — CPP_CORE.md. В sandbox LSan отдельно не работает под ptrace; это не та же ошибка.
-- Native allocator после deinit: 0. sizeof классов и tree.csv совпали со старым отчётом; scene usable heap — 960 bytes вместо 944 на прежнем host. Archive sizes/toolchain/source hashes записаны в новом manifest; сравнивать их как ускорение нельзя.
-- До исправления новый regression test воспроизводил abort. Первый comparison с Python 3.6 завершился TypeError; повтор с 3.11 PASS.
+- Release CTest 6/6; ядро без SDL 4/4; C baseline CTest 1/1 — PASS.
+- Native vs внешний upstream `85aa60d18`: 3 UI + 1 task-hook сцена точно совпали в PNG и raw RGBA; hook/execution traces совпали, исходных object-model symbols нет.
+- ASan/UBSan/LSan вне ptrace sandbox: 5/5 без SDL_Init, capture UI/hook PASS, все четыре capture совпали с Release. Allocator live после deinit — 0.
+- Обычный SDL dummy test ASan/UBSan PASS. **SDL LSan остаётся внешним FAIL** (2942 bytes / 34 allocations): воспроизводится только с SDL_Init/SDL_Quit без Lacon; диагностическое удержание libdbus до dbus_shutdown устраняет утечку. Suppression/workaround в ядро или приложение не добавлены. Reproducer — cpp_core/sdl_lifetime_probe.c; подробности CPP_CORE.md.
+- C baseline capture 10/10 PNG совпали с внешним upstream при 40 frames/scene.
+- ARMv7 Cortex-A9/NEON, GCC Linaro 11.3.1: ядро и probes без SDL собраны; исполнения на ARM не было.
+- sizeof Object/Label/Button/Image = 80/88/80/88 host bytes, scene usable heap 960 bytes, 11 malloc / 8 realloc. Timing — три кадра, не доказательство ускорения или выполнения целевого budget.
 
-## Осталось и точка продолжения
+## Границы и точка продолжения
 
-Сверка отчёта выполнена, но полный критерий этапа 2 не закрыт. Следующее действие в рамках этапа 2: реализовать и проверить узкий DRAW_TASK_ADDED hook с дополнительной подписью и временным текстом (R24), включая запрет рекурсивной обработки; сейчас hook отсутствует. Дополнить проверку task ordering и raw buffers между native/C. Текущий PNG comparison и raw incremental/full внутри native этих пунктов целиком не заменяют.
+На этом остановиться. Следующее отдельное архитектурное задание — исследование генератора Python API (этап 8), до массового переноса виджетов. Без нового задания не начинать.
 
-Отдельно устранить/локализовать утечку внешнего SDL_Init для полного чистого LSan, начиная с минимального reproducer из CPP_CORE.md. Не повторять все прошедшие проверки без новых изменений. Не скрывать эту проблему отключением LSan в штатном CTest.
+Этап 2 подтверждает только описанную границу и фиксированные сцены, не полную реализацию Table/R24, masks/форматов или всего planner. Полные deferred deletion, nested event semantics, layout, state selectors, темы, input groups, timers и bindings остаются будущей работой. Destroy в callback/render возвращает false; Display destruction там запрещён. Borrowed styles/images должны переживать использования; один UI-поток и один Display.
 
-Полный deferred destruction, layout, state selectors, темы, input groups и генератор не реализованы. Destroy в callback/render возвращает false; Display destruction там запрещён. Borrowed styles/images должны переживать использования. Один UI-поток и один Display. ARM/HDMI, NEON pixels, видимое SDL-окно, все pixel formats и сложные nested events не проверены; ARM cross-build прошлой сессии в этой не повторялся.
+Реальная ARM/HDMI платформа, NEON pixel comparison, видимое SDL-окно и остальные форматы/сочетания не проверены. Внешний дефект завершения SDL/libdbus остаётся ограничением host и не скрывается за PASS ядра.
 
-Исследование генератора Python API — отдельное следующее архитектурное задание; автоматически не начинать.
-
-## Воспроизведение текущего host
+## Воспроизведение
 
 ```sh
 cmake -S cpp_core -B build/cpp -G Ninja -DCMAKE_BUILD_TYPE=Release \
@@ -40,4 +40,4 @@ ctest --test-dir build/cpp --output-on-failure
 python3.11 cpp_core/compare.py build/cpp build/cpp-reference build/cpp-comparison
 ```
 
-Подготовка внешнего C reference и sanitizers — CPP_CORE.md; те же явные compiler arguments использовать во всех сравниваемых сборках. Нужны CMake ≥ 3.20, Ninja, C/C++17 compiler, pkg-config/SDL2 development files, Python ≥ 3.8, GNU nm/size. Локальные build-каталоги и внешний reference не нужны для переноса: исходники, результаты и инструкции сохранены в Git. Следовать AGENTS.md; push автоматически не выполнять.
+Подготовка внешнего immutable reference, sanitizer-команды и SDL/libdbus diagnostic — CPP_CORE.md. Нужны CMake ≥ 3.20, Ninja, C/C++17 compiler, pkg-config/SDL2 development files, Python ≥ 3.8, GNU nm/size. Все необходимые исходники/ресурсы/результаты в Git; локальные build и внешний reference воспроизводимы. Тег `lacon-baseline-c` на `9f5a681c9`; push не выполнялся.

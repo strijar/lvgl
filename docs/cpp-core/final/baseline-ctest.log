@@ -1,0 +1,30 @@
+Start testing: Nov 27 19:01 MSK
+----------------------------------------------------------
+1/1 Testing: playground_smoke
+1/1 Test: playground_smoke
+Command: "<LACON>/build/sdl/playground/lacon_playground" "--self-test" "--frames" "40"
+Directory: <LACON>/build/sdl
+"playground_smoke" start time: Nov 27 19:01 MSK
+Output:
+----------------------------------------------------------
+LVGL allocator after deinit: live=0 failures=0; PASS
+scene,frames,render_count,render_mean_us,render_max_us,updates,update_mean_us,alloc_calls,realloc_calls,free_calls,live_usable_bytes,peak_usable_bytes_to_date,maxrss_kib
+0,40,11,3865.212,6601.401,40,0.022,620,34,608,17248,18208,10640
+1,40,1,3789.577,3789.577,40,0.020,95,0,95,12096,18208,10640
+2,40,1,3863.755,3863.755,40,0.020,164,0,164,20144,21392,10640
+3,40,40,3734.280,3832.696,40,0.682,4752,80,4754,9624,59024,10768
+4,40,4,3590.030,3638.897,40,0.666,142,82,155,8848,59024,10768
+5,40,1,3942.044,3942.044,40,0.020,116,4,118,10216,2214920,12944
+6,40,40,3745.047,3916.355,40,0.422,18354,0,18354,9176,2214920,12944
+7,40,40,3599.678,3840.156,40,17.152,416,0,416,994000,2214920,12944
+8,40,1,3688.767,3688.767,40,0.020,113,0,113,10040,2214920,12944
+9,40,1,3914.046,3914.046,40,0.021,247,0,247,10880,2214920,12944
+<end of output>
+Test time =   0.53 sec
+----------------------------------------------------------
+Test Passed.
+"playground_smoke" end time: Nov 27 19:01 MSK
+"playground_smoke" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 27 19:01 MSK

@@ -1,0 +1,76 @@
+Start testing: Nov 27 19:02 MSK
+----------------------------------------------------------
+1/4 Testing: renderer_boundary
+1/4 Test: renderer_boundary
+Command: "<LACON>/build/cpp-core-check/boundary_probe"
+Directory: <LACON>/build/cpp-core-check
+"renderer_boundary" start time: Nov 27 19:02 MSK
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"renderer_boundary" end time: Nov 27 19:02 MSK
+"renderer_boundary" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/4 Testing: tree_alternatives
+2/4 Test: tree_alternatives
+Command: "<LACON>/build/cpp-core-check/tree_experiment"
+Directory: <LACON>/build/cpp-core-check
+"tree_alternatives" start time: Nov 27 19:02 MSK
+Output:
+----------------------------------------------------------
+shape,nodes,array_size,list_size,array_usable_bytes,list_usable_bytes,array_realloc_calls,list_realloc_calls,array_index_steps,list_index_steps
+star,1024,80,104,98408,106544,1023,0,1023,523776
+binary,1024,80,104,102528,106496,1023,0,1023,1534
+chain,1024,80,104,114664,106496,1023,0,1023,1023
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"tree_alternatives" end time: Nov 27 19:02 MSK
+"tree_alternatives" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/4 Testing: creation_rejection
+3/4 Test: creation_rejection
+Command: "<LACON>/build/cpp-core-check/creation_rejection"
+Directory: <LACON>/build/cpp-core-check
+"creation_rejection" start time: Nov 27 19:02 MSK
+Output:
+----------------------------------------------------------
+PASS: rejected creation in callback/draw; unchanged tree; allocator_live=0
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"creation_rejection" end time: Nov 27 19:02 MSK
+"creation_rejection" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/4 Testing: draw_task_hook
+4/4 Test: draw_task_hook
+Command: "<LACON>/build/cpp-core-check/draw_task_probe"
+Directory: <LACON>/build/cpp-core-check
+"draw_task_hook" start time: Nov 27 19:02 MSK
+Output:
+----------------------------------------------------------
+hook id=9 part=7
+execute id=9 part=7 area=0,0,127,63 clip=0,0,127,63
+hook id=10 part=7
+execute id=10 part=7 area=4,4,60,30 clip=0,0,127,63
+hook id=12 part=7
+execute id=11 part=7 area=64,4,120,30 clip=0,0,127,63
+execute id=12 part=7 area=20,20,80,40 clip=0,0,127,63
+PASS: hooks=3 executions=4 allocator_live=0
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"draw_task_hook" end time: Nov 27 19:02 MSK
+"draw_task_hook" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 27 19:02 MSK

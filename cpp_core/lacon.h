@@ -54,6 +54,13 @@ protected:
     virtual ~Object();
     bool finish(Object *parent); // call once, after most-derived constructor completes
     virtual void draw(lv_layer_t *layer);
+    /* Synchronous pre-dispatch hook for tasks created directly by draw().
+     * Task/descriptor/layer are borrowed until return. May edit descriptors or
+     * append tasks; appended tasks do not recursively invoke this hook.
+     * Added labels copy temporary text when text_local is set. Replacement
+     * resources in existing descriptors must survive refresh; preserve their
+     * ownership flags. No tree/style mutation or delete. No allocation by hook dispatch. */
+    virtual void drawTaskAdded(lv_draw_task_t *task);
     virtual void event(Event &event);
     virtual bool covers(const lv_area_t &area) const;
     lv_style_value_t value(lv_style_prop_t property) const;
@@ -76,6 +83,7 @@ private:
     void refresh(lv_layer_t *layer);
     Object *hit(int x, int y);
     Object *topCover(const lv_area_t &area);
+    static void taskAdded(void *context, lv_draw_task_t *task);
 };
 
 class Label : public Object {

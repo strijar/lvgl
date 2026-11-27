@@ -131,6 +131,11 @@ void Object::draw(lv_layer_t *layer)
     lv_draw_rect(layer,&d,&bounds_);
 }
 void Object::event(Event &) {}
+void Object::drawTaskAdded(lv_draw_task_t *) {}
+void Object::taskAdded(void *context, lv_draw_task_t *task)
+{
+    static_cast<Object *>(context)->drawTaskAdded(task);
+}
 bool Object::covers(const lv_area_t &area) const
 {
     return lv_area_is_in(&area,&bounds_,value(LV_STYLE_RADIUS).num) &&
@@ -212,7 +217,9 @@ void Object::redraw(lv_layer_t *layer)
     lv_area_t saved=layer->_clip_area, clip;
     if(!lv_area_intersect(&clip,&saved,&bounds_)) return;
     layer->_clip_area=clip;
+    lacon_render_set_task_hook(taskAdded, this);
     draw(layer);
+    lacon_render_set_task_hook(nullptr, nullptr);
     for(unsigned i=0;i<count_;++i) children_[i]->refresh(layer);
     layer->_clip_area=saved;
 }

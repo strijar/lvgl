@@ -16,6 +16,13 @@ static bool capture(const lv_draw_buf_t *buffer,const char *directory,unsigned s
         dst[0]=src[2];dst[1]=src[1];dst[2]=src[0];dst[3]=255;
     }
     unsigned char *png=NULL; size_t size=0;
+    char raw_path[1024];
+    int raw_n=snprintf(raw_path,sizeof(raw_path),"%s/scene-%u.rgba",directory,scene);
+    FILE *raw=NULL;
+    if(raw_n>=0 && (size_t)raw_n<sizeof(raw_path)) raw=fopen(raw_path,"wb");
+    bool raw_ok=raw && fwrite(rgba,1,(size_t)w*h*4,raw)==(size_t)w*h*4;
+    if(raw && fclose(raw)) raw_ok=false;
+    if(!raw_ok) { free(rgba); return false; }
     unsigned error=lodepng_encode32(&png,&size,rgba,w,h);
     char path[1024]; int n=snprintf(path,sizeof(path),"%s/scene-%u.png",directory,scene);
     FILE *file=NULL;

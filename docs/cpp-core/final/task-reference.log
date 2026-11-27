@@ -1,0 +1,8 @@
+hook id=9 part=7
+execute id=9 part=7 area=0,0,127,63 clip=0,0,127,63
+hook id=10 part=7
+execute id=10 part=7 area=4,4,60,30 clip=0,0,127,63
+hook id=12 part=7
+execute id=11 part=7 area=64,4,120,30 clip=0,0,127,63
+execute id=12 part=7 area=20,20,80,40 clip=0,0,127,63
+PASS: hooks=3 executions=4 allocator_live=0

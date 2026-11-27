@@ -1,0 +1,112 @@
+Start testing: Nov 27 19:01 MSK
+----------------------------------------------------------
+1/6 Testing: renderer_boundary
+1/6 Test: renderer_boundary
+Command: "<LACON>/build/cpp/boundary_probe"
+Directory: <LACON>/build/cpp
+"renderer_boundary" start time: Nov 27 19:01 MSK
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"renderer_boundary" end time: Nov 27 19:01 MSK
+"renderer_boundary" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/6 Testing: tree_alternatives
+2/6 Test: tree_alternatives
+Command: "<LACON>/build/cpp/tree_experiment"
+Directory: <LACON>/build/cpp
+"tree_alternatives" start time: Nov 27 19:01 MSK
+Output:
+----------------------------------------------------------
+shape,nodes,array_size,list_size,array_usable_bytes,list_usable_bytes,array_realloc_calls,list_realloc_calls,array_index_steps,list_index_steps
+star,1024,80,104,98408,106544,1023,0,1023,523776
+binary,1024,80,104,102528,106496,1023,0,1023,1534
+chain,1024,80,104,114664,106496,1023,0,1023,1023
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"tree_alternatives" end time: Nov 27 19:01 MSK
+"tree_alternatives" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/6 Testing: creation_rejection
+3/6 Test: creation_rejection
+Command: "<LACON>/build/cpp/creation_rejection"
+Directory: <LACON>/build/cpp
+"creation_rejection" start time: Nov 27 19:01 MSK
+Output:
+----------------------------------------------------------
+PASS: rejected creation in callback/draw; unchanged tree; allocator_live=0
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"creation_rejection" end time: Nov 27 19:01 MSK
+"creation_rejection" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/6 Testing: draw_task_hook
+4/6 Test: draw_task_hook
+Command: "<LACON>/build/cpp/draw_task_probe"
+Directory: <LACON>/build/cpp
+"draw_task_hook" start time: Nov 27 19:01 MSK
+Output:
+----------------------------------------------------------
+hook id=9 part=7
+execute id=9 part=7 area=0,0,127,63 clip=0,0,127,63
+hook id=10 part=7
+execute id=10 part=7 area=4,4,60,30 clip=0,0,127,63
+hook id=12 part=7
+execute id=11 part=7 area=64,4,120,30 clip=0,0,127,63
+execute id=12 part=7 area=20,20,80,40 clip=0,0,127,63
+PASS: hooks=3 executions=4 allocator_live=0
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"draw_task_hook" end time: Nov 27 19:01 MSK
+"draw_task_hook" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/6 Testing: native_core
+5/6 Test: native_core
+Command: "<LACON>/build/cpp/lacon_cpp_playground" "--test" "--headless"
+Directory: <LACON>/build/cpp
+"native_core" start time: Nov 27 19:01 MSK
+Output:
+----------------------------------------------------------
+tree_usable_bytes=944 tree_alloc=11 tree_realloc=8
+Object=80 Label=88 Button=80 Image=88 render_mean_us=170.228
+allocator_live=0 peak=1591584
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"native_core" end time: Nov 27 19:01 MSK
+"native_core" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/6 Testing: native_cpp
+6/6 Test: native_cpp
+Command: "<LACON>/build/cpp/lacon_cpp_playground" "--test"
+Directory: <LACON>/build/cpp
+"native_cpp" start time: Nov 27 19:01 MSK
+Output:
+----------------------------------------------------------
+tree_usable_bytes=960 tree_alloc=11 tree_realloc=8
+Object=80 Label=88 Button=80 Image=88 render_mean_us=109.046
+allocator_live=0 peak=1591600
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"native_cpp" end time: Nov 27 19:01 MSK
+"native_cpp" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 27 19:01 MSK

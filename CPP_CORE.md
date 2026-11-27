@@ -1,6 +1,6 @@
 # Lacon: эксперимент с нативным C++ ядром
 
-Этап 2, WIP, 2026-11-27. Сверка возобновлена и выполнена на другом host; оставшиеся критерии перечислены ниже. Эксперимент подтверждает рабочую границу: нативное дерево C++ создаёт исходные draw descriptors/tasks/layers, а сохранённый C software renderer рисует их. Это ограниченное экспериментальное API, не перенос всех возможностей LVGL.
+Этап 2 завершён, 2026-11-27. Подтверждена узкая граница Object → draw pipeline; итоговые результаты — в последнем разделе и docs/cpp-core/final/. Эксперимент подтверждает рабочую границу: нативное дерево C++ создаёт исходные draw descriptors/tasks/layers, а сохранённый C software renderer рисует их. Это ограниченное экспериментальное API, не перенос всех возможностей LVGL.
 
 ## Исходная точка
 
@@ -10,7 +10,7 @@
 
 ## Реализованные сущности
 
-[lacon.h](cpp_core/lacon.h) содержит Object, Label, Button, Image, минимальные Display/Style/Event. Object имеет настоящий vptr C++, виртуальные draw/event/covers и защищённый виртуальный деструктор. Label и Image хранят только собственные дополнительные данные. Button наследует от Object; обычный callback обрабатывает Click. Пользовательский Custom в playground.cpp наследуется непосредственно от Object и рисует прямоугольник и линию.
+[lacon.h](cpp_core/lacon.h) содержит Object, Label, Button, Image, минимальные Display/Style/Event. Object имеет настоящий vptr C++, виртуальные draw/drawTaskAdded/event/covers и защищённый виртуальный деструктор. Label и Image хранят только собственные дополнительные данные. Button наследует от Object; обычный callback обрабатывает Click. Пользовательский Custom в playground.cpp наследуется непосредственно от Object и рисует прямоугольник и линию.
 
 Внутри Object нет lv_obj_t, lv_obj_class_t, C-таблиц методов, вторых деревьев или преобразования адреса C++ объекта в lv_obj_t. В нативном executable отсутствуют символы исходного object/class dispatch. Проверка входит в compare.py. Исходные C object/widget/layout/display/indev/theme translation units исключены из экспериментальной сборки, а не просто оставлены параллельно работающими.
 
@@ -86,11 +86,11 @@ Object / Label / Button / Image (нативные C++ объекты)
 
 В трёх исходных файлах добавлены только условные границы для экспериментального профиля:
 
-- `src/draw/lv_draw.c`: отключён callback в старый lv_obj_send_event из finalize task.
+- `src/draw/lv_draw.c`: вместо старого lv_obj_send_event вызывается scoped native task hook под исходным task_running guard.
 - `src/draw/lv_draw_mask.c`: отключена аналогичная связь mask task с C object event.
 - `src/draw/lv_draw_label.c`: отключён доступ к флагу C-объекта; при отсутствии object context используется существующая ветвь вычисления размера текста.
 
-Rasterization, blend, NEON, font raster, image decoders и task dispatch/dependencies не переписаны. В baseline без LACON_CPP_CORE работают исходные ветви. Новый API пока не экспортирует DRAW_TASK_ADDED, snapshot, transforms, rounded-child clipping, scrolling и layout. Скругление самой фигуры работает; clipping детей прямоугольный. Адаптация refresh ограничена этим подмножеством, а не объявлена полной заменой всего lv_refr.c.
+Rasterization, blend, NEON, font raster, image decoders и task dispatch/dependencies не переписаны. В baseline без LACON_CPP_CORE работают исходные ветви. Новый API поддерживает узкий drawTaskAdded для задач из Object::draw; snapshot, transforms, rounded-child clipping, scrolling и layout не экспортируются. Скругление самой фигуры работает; clipping детей прямоугольный. Адаптация refresh ограничена этим подмножеством, а не объявлена полной заменой всего lv_refr.c.
 
 Сохранённый lv_style.c содержит также unused transition initializer со ссылкой на animation path. Для узкой сборки используются function/data sections и `--gc-sections`: неиспользуемые animation/vsync entrypoints исключаются без фиктивных implementations. Link requirement передаётся через CMake target lacon. Это ограничение текущего выделения C renderer; legacy animation API в эксперименте не поддерживается.
 
@@ -181,12 +181,12 @@ Host sizeof: Object=80, Label=88, Button=80, Image=88 bytes. Для сравне
 
 ## Оставшиеся границы
 
-Полная адаптация Flex/Grid, state selectors, local styles, темы, transforms, input groups, timers/animation, task-added events, deferred destruction и Python не выполнена. Полный C++ lifecycle protocol из ARCHITECTURE.md остаётся предложением; эксперимент вместо него явно запрещает опасные моменты удаления. Корректность подтверждена перечисленными сценами, не всеми комбинациями LVGL. Измерения/изображения не замораживают будущий API.
+Полная адаптация Flex/Grid, state selectors, local styles, темы, transforms, input groups, timers/animation, полный набор draw events, deferred destruction и Python не выполнена. Полный C++ lifecycle protocol из ARCHITECTURE.md остаётся предложением; эксперимент вместо него явно запрещает опасные моменты удаления. Корректность подтверждена перечисленными сценами, не всеми комбинациями LVGL. Измерения/изображения не замораживают будущий API.
 
-Этап 2 не закрыт: DRAW_TASK_ADDED с временной подписью пока отсутствует, явный trace task ordering и сравнение raw buffers между C/native не реализованы. Три PNG подтверждают только перечисленные сцены. Полный SDL LSan на новом host выявил внешнюю утечку; подробности повторной сверки ниже. Следующее архитектурное задание — исследование генерации Python API до массового переноса виджетов. Генератор, массовый перенос и полная переработка стилей здесь не начинались.
+Критерий узкой границы этапа 2 закрыт итоговыми проверками ниже. Это не полная реализация R24 для Table, всех masks/layers/форматов или lifecycle этапа 3. Следующее архитектурное задание — исследование генерации Python API до массового переноса виджетов; без отдельного задания не начинать.
 
 
-## Повторная сверка на другом рабочем месте
+## Историческая промежуточная сверка на другом рабочем месте
 
 Исходная точка — `19bea0d5d`; hashes проверенных файлов и фактические результаты сохранены в [recheck/manifest.json](docs/cpp-core/recheck/manifest.json). Linux x86-64, GCC 12.3.0 (SUSE), glibc 2.38, CMake 3.28.3, Ninja 1.10.0, SDL2 2.28.5, Python 3.11.15. Системные `cc/c++` здесь указывают на GCC 7.5, `python3` — на 3.6.15, поэтому явно использованы `-DCMAKE_C_COMPILER=gcc-12 -DCMAKE_CXX_COMPILER=g++-12` и `python3.11`. Python 3.6 не поддерживает аргументы subprocess скрипта comparison; первый запуск с ним завершился TypeError до запуска сцен.
 
@@ -217,3 +217,46 @@ int main(void) {
 Сохранить как `build/sdl_lifetime_probe.c`, собрать `gcc-12 -fsanitize=address,undefined -g build/sdl_lifetime_probe.c $(pkg-config --cflags --libs sdl2) -o build/sdl_lifetime_probe`; запустить `SDL_VIDEODRIVER=dummy ASAN_OPTIONS=detect_leaks=1:fast_unwind_on_malloc=0 build/sdl_lifetime_probe` вне ptrace. Это внешний blocker полного чистого LSan-прогона, не основание подавлять утечки в тестах проекта.
 
 Новые [native](docs/cpp-core/recheck/native.log) и [reference](docs/cpp-core/recheck/reference.log) логи не заменяют исторические измерения: другая машина/toolchain. `sizeof` четырёх классов и весь tree.csv совпали; native scene usable heap теперь 960 bytes (ранее 944), ASan requested — 853. Числа вызовов остались 11 malloc / 8 realloc; live после deinit — 0. Config hash совпал с сохранённым; usable size зависит от allocator и истории размещения. Размеры архивов и суммы text/data/bss сохранены рядом с manifest; изменение размеров относительно GCC 9.4 не является измерением эффекта исправления. ARM и видимое окно в этой сессии не проверялись.
+
+
+## Завершение этапа 2
+
+Итоговый код проверен после `d1b4c784c`; точные SHA-256 исходников, toolchain, размеры и результаты — [final/manifest.json](docs/cpp-core/final/manifest.json). Предыдущие снимки сохранены отдельно. C++17 без RTTI/исключений; размер четырёх классов не изменился.
+
+### Узкий task hook и ресурсный контракт
+
+Защищённый virtual `Object::drawTaskAdded(lv_draw_task_t *)` вызывается синхронно из finalize для задач, созданных текущим `draw()`, до evaluate/dispatch. Runtime хранит только borrowed callback/context на время draw и очищает их до обхода детей. В descriptor `base.obj` остаётся NULL; C++ объект не превращается в lv_obj_t. Hook dispatch не выделяет память, работает в том же UI-потоке. Контекст не сохраняется в очереди и не увеличивает каждый Object.
+
+Исходный `task_running` блокирует рекурсивный hook и dispatch во время добавления задач обработчиком. Task/descriptor/layer доступны только на время вызова; scalar поля можно менять. Замена ресурсов существующего descriptor должна сохранять его ownership flags и lifetime до завершения refresh. Для новой подписи с локальным текстом нужно `text_local=1`: исходный lv_draw_label копирует строку через контролируемый allocator, scheduler владеет копией и освобождает при cleanup task. Размер копии ограничен переданной длиной текста; в fixture буфер 32 bytes и строка 7 bytes с NUL. Отказ аллокации внутри retained renderer остаётся его malloc-assert политикой, не новым recoverable контрактом. Удаление объектов и изменение geometry/styles в hook запрещены тем же render guard.
+
+Общий [draw_task_probe.cpp](cpp_core/draw_task_probe.cpp) собирается с native и внешним неизменённым LVGL. Фиксированная сцена рисует фон, исходный label и перекрывающий прямоугольник. Hook меняет цвет label, читает id1/id2/layer, добавляет подпись из stack buffer и затирает буфер после копирования. Проверяется, что обе label tasks ещё WAITING внутри callback, повторного hook нет, parent object остаётся жив. Link wrappers только в тесте наблюдают реальные вызовы SW fill/label; renderer не заменён.
+
+[Trace](docs/cpp-core/final/task-native.log) совпадает с C reference: три hook-вызова, четыре исполнения в порядке фон → исходный label → добавленная подпись → перекрывающий fill. Вызов hook следующего fill может предшествовать исполнению ожидающей подписи — это штатная очередь, не немедленное рисование. Проверен конкретный пересекающийся сценарий с одним SW unit, не все сочетания planner dependencies.
+
+### Итоговые проверки
+
+- Release CTest 6/6; профиль без SDL 4/4.
+- ASan/UBSan/LSan: 5/5 тестов без SDL_Init и capture всех трёх UI-сцен плюс task-hook сцены; live allocator после deinit — 0. Новый `--test --headless` выполняет те же UI/render проверки, но вызывает click напрямую; это не проверка SDL event queue или видимого окна.
+- Обычный SDL dummy test: ASan/UBSan PASS с `detect_leaks=0`; полный LSan этой внешней ветви не объявляется PASS.
+- [Comparison](docs/cpp-core/final/comparison.json): 3/3 UI и 1/1 task-hook сцены точно совпали с C reference в PNG **и raw RGBA**. Нормализован только unused XRGB byte в alpha=255, padding строк исключён, RGB не меняется. Размер raw проверяется. Sanitizer capture совпал с Release; три исторических PNG не изменены. Новая сцена сохранена в [PNG](docs/cpp-core/final/task-hook.png) и [raw RGBA 128×64](docs/cpp-core/final/task-hook.rgba).
+- C baseline CTest 1/1 и [10/10 PNG](docs/cpp-core/final/baseline-comparison.json) против внешнего upstream на тех же 40 frames/scene; C object-event ветвь не регрессировала в этих сценах.
+- ARMv7 Cortex-A9/NEON, GCC Linaro 11.3.1: ядро и probe executables без SDL собраны; на ARM не запускались. Реальное окно/HDMI/NEON pixels остаются вне подтверждённой области.
+
+### Внешняя утечка SDL/libdbus
+
+Сохранён [sdl_lifetime_probe.c](cpp_core/sdl_lifetime_probe.c), не связанный с Lacon. На SDL2 2.28.5 обычные SDL_Init/SDL_Quit воспроизводят 2942 bytes / 34 allocations. Вариант `--dbus-cleanup` удерживает libdbus через dlopen до явного dbus_shutdown и dlclose, после чего LSan PASS. Это локализует проблему завершения libdbus во внешнем SDL-пути; suppressed leaks и workaround в ядро/Playground не добавлены. Дефект внешнего teardown остаётся известным ограничением host, а не незавершённой задачей Object → renderer. Диагностический executable Linux-only, libdbus не становится зависимостью ядра.
+
+```sh
+# После сборки build/cpp-asan по командам выше; вне ptrace sandbox:
+ASAN_OPTIONS=detect_leaks=1 UBSAN_OPTIONS=halt_on_error=1 \
+  ctest --test-dir build/cpp-asan -E '^native_cpp$' --output-on-failure
+ASAN_OPTIONS=detect_leaks=1 UBSAN_OPTIONS=halt_on_error=1 \
+  build/cpp-asan/lacon_cpp_playground --test --headless --output build/cpp-asan/headless-images
+ASAN_OPTIONS=detect_leaks=1 UBSAN_OPTIONS=halt_on_error=1 \
+  build/cpp-asan/draw_task_probe build/cpp-asan/task-images
+# Первый диагностический запуск FAIL (внешняя утечка), второй PASS:
+SDL_VIDEODRIVER=dummy ASAN_OPTIONS=detect_leaks=1 build/cpp-asan/sdl_lifetime_probe
+SDL_VIDEODRIVER=dummy ASAN_OPTIONS=detect_leaks=1 build/cpp-asan/sdl_lifetime_probe --dbus-cleanup
+```
+
+Timing в новых логах по-прежнему только среднее трёх кадров, не статистический benchmark. RAM/CPU измерены тем же способом; строгий performance budget и аппаратные измерения относятся к последующим заданиям. Этап 2 завершён; автоматического перехода к этапу 3 или генератору нет.

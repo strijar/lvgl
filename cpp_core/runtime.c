@@ -13,6 +13,19 @@
 lv_global_t lv_global;
 static lv_display_t display;
 static lv_layer_t layer;
+static lacon_task_hook_t task_hook;
+static void *task_context;
+
+void lacon_render_set_task_hook(lacon_task_hook_t hook, void *context)
+{
+    task_hook = hook;
+    task_context = context;
+}
+
+void lacon_render_task_added(lv_draw_task_t *task)
+{
+    if(task_hook) task_hook(task_context, task);
+}
 
 /* Queries used by retained C task scheduling / SW image code, not UI API. */
 lv_display_t *lv_refr_get_disp_refreshing(void) { return &display; }
@@ -68,6 +81,7 @@ void lacon_render_end(void)
 
 void lacon_render_deinit(void)
 {
+    lacon_render_set_task_hook(NULL, NULL);
     lv_image_decoder_deinit();
     lv_draw_sw_mask_cleanup();
     lv_draw_sw_deinit();

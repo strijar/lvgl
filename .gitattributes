@@ -1,0 +1,2 @@
+# Raw pixel captures must not undergo text or line-ending conversion.
+*.rgba binary

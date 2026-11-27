@@ -1,0 +1,327 @@
+
+=================================================================
+==19219==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 520 byte(s) in 13 object(s) allocated from:
+    #0 0x7fa5c5d1c42b in malloc (/usr/lib64/libasan.so.8+0x11c42b) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fa5c527eaa1  (<unknown module>)
+    #2 0x7fa5c52721f4  (<unknown module>)
+    #3 0x7fa5c5b52413  (/usr/lib64/libSDL2-2.0.so.0+0x12c413) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #4 0x7fa5c5a4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #5 0x000000400cd4 in main <LACON>/cpp_core/sdl_lifetime_probe.c:19
+    #6 0x7fa5c5040eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #7 0x7fa5c5040fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #8 0x000000400ac0 in _start ../sysdeps/x86_64/start.S:115
+
+Direct leak of 368 byte(s) in 2 object(s) allocated from:
+    #0 0x7fa5c5d1bda3 in calloc (/usr/lib64/libasan.so.8+0x11bda3) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fa5c52655b4  (<unknown module>)
+    #2 0x7fa5c526a55a  (/lib64/libm.so.6+0xf955a)
+    #3 0x7fa5c527306f  (<unknown module>)
+    #4 0x7fa5c5273165  (<unknown module>)
+    #5 0x7fa5c5273c9e  (<unknown module>)
+    #6 0x7fa5c5274407  (<unknown module>)
+    #7 0x7fa5c5272ebc  (<unknown module>)
+    #8 0x7fa5c525b4bb  (<unknown module>)
+    #9 0x7fa5c525be6c  (<unknown module>)
+    #10 0x7fa5c525c42d  (<unknown module>)
+    #11 0x7fa5c525829a  (<unknown module>)
+    #12 0x7fa5c52584ca  (<unknown module>)
+    #13 0x7fa5c5b52467  (/usr/lib64/libSDL2-2.0.so.0+0x12c467) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #14 0x7fa5c5a4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #15 0x000000400cd4 in main <LACON>/cpp_core/sdl_lifetime_probe.c:19
+    #16 0x7fa5c5040eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #17 0x7fa5c5040fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #18 0x000000400ac0 in _start ../sysdeps/x86_64/start.S:115
+
+Direct leak of 184 byte(s) in 1 object(s) allocated from:
+    #0 0x7fa5c5d1bda3 in calloc (/usr/lib64/libasan.so.8+0x11bda3) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fa5c52655b4  (<unknown module>)
+    #2 0x7fa5c526635d  (<unknown module>)
+    #3 0x7fa5c525824c  (<unknown module>)
+    #4 0x7fa5c52584ca  (<unknown module>)
+    #5 0x7fa5c5b52432  (/usr/lib64/libSDL2-2.0.so.0+0x12c432) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #6 0x7fa5c5a4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #7 0x000000400cd4 in main <LACON>/cpp_core/sdl_lifetime_probe.c:19
+    #8 0x7fa5c5040eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #9 0x7fa5c5040fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #10 0x000000400ac0 in _start ../sysdeps/x86_64/start.S:115
+
+Direct leak of 184 byte(s) in 1 object(s) allocated from:
+    #0 0x7fa5c5d1bda3 in calloc (/usr/lib64/libasan.so.8+0x11bda3) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fa5c52655b4  (<unknown module>)
+    #2 0x7fa5c52698c6  (/lib64/libm.so.6+0xf88c6)
+    #3 0x7fa5c526cdf7  (/lib64/libm.so.6+0xfbdf7)
+    #4 0x7fa5c525c157  (<unknown module>)
+    #5 0x7fa5c525c41b  (<unknown module>)
+    #6 0x7fa5c525829a  (<unknown module>)
+    #7 0x7fa5c52584ca  (<unknown module>)
+    #8 0x7fa5c5b52432  (/usr/lib64/libSDL2-2.0.so.0+0x12c432) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #9 0x7fa5c5a4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #10 0x000000400cd4 in main <LACON>/cpp_core/sdl_lifetime_probe.c:19
+    #11 0x7fa5c5040eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #12 0x7fa5c5040fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #13 0x000000400ac0 in _start ../sysdeps/x86_64/start.S:115
+
+Direct leak of 184 byte(s) in 1 object(s) allocated from:
+    #0 0x7fa5c5d1bda3 in calloc (/usr/lib64/libasan.so.8+0x11bda3) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fa5c52655b4  (<unknown module>)
+    #2 0x7fa5c526a55a  (/lib64/libm.so.6+0xf955a)
+    #3 0x7fa5c527306f  (<unknown module>)
+    #4 0x7fa5c5273165  (<unknown module>)
+    #5 0x7fa5c5273c9e  (<unknown module>)
+    #6 0x7fa5c5274407  (<unknown module>)
+    #7 0x7fa5c5272ebc  (<unknown module>)
+    #8 0x7fa5c525b4bb  (<unknown module>)
+    #9 0x7fa5c525be6c  (<unknown module>)
+    #10 0x7fa5c525c42d  (<unknown module>)
+    #11 0x7fa5c525829a  (<unknown module>)
+    #12 0x7fa5c52584ca  (<unknown module>)
+    #13 0x7fa5c5b52432  (/usr/lib64/libSDL2-2.0.so.0+0x12c432) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #14 0x7fa5c5a4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #15 0x000000400cd4 in main <LACON>/cpp_core/sdl_lifetime_probe.c:19
+    #16 0x7fa5c5040eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #17 0x7fa5c5040fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #18 0x000000400ac0 in _start ../sysdeps/x86_64/start.S:115
+
+Direct leak of 38 byte(s) in 1 object(s) allocated from:
+    #0 0x7fa5c5d1c42b in malloc (/usr/lib64/libasan.so.8+0x11c42b) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fa5c527658e  (<unknown module>)
+    #2 0x7fa5c52586dc  (<unknown module>)
+    #3 0x7fa5c5b52432  (/usr/lib64/libSDL2-2.0.so.0+0x12c432) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #4 0x7fa5c5a4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #5 0x000000400cd4 in main <LACON>/cpp_core/sdl_lifetime_probe.c:19
+    #6 0x7fa5c5040eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #7 0x7fa5c5040fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #8 0x000000400ac0 in _start ../sysdeps/x86_64/start.S:115
+
+Direct leak of 29 byte(s) in 1 object(s) allocated from:
+    #0 0x7fa5c5d1c42b in malloc (/usr/lib64/libasan.so.8+0x11c42b) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fa5c527658e  (<unknown module>)
+    #2 0x7fa5c525874d  (<unknown module>)
+    #3 0x7fa5c5b52432  (/usr/lib64/libSDL2-2.0.so.0+0x12c432) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #4 0x7fa5c5a4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #5 0x000000400cd4 in main <LACON>/cpp_core/sdl_lifetime_probe.c:19
+    #6 0x7fa5c5040eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #7 0x7fa5c5040fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #8 0x000000400ac0 in _start ../sysdeps/x86_64/start.S:115
+
+Direct leak of 29 byte(s) in 1 object(s) allocated from:
+    #0 0x7fa5c5d1c42b in malloc (/usr/lib64/libasan.so.8+0x11c42b) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fa5c527658e  (<unknown module>)
+    #2 0x7fa5c5257e64  (<unknown module>)
+    #3 0x7fa5c525852a  (<unknown module>)
+    #4 0x7fa5c5b52432  (/usr/lib64/libSDL2-2.0.so.0+0x12c432) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #5 0x7fa5c5a4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #6 0x000000400cd4 in main <LACON>/cpp_core/sdl_lifetime_probe.c:19
+    #7 0x7fa5c5040eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #8 0x7fa5c5040fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #9 0x000000400ac0 in _start ../sysdeps/x86_64/start.S:115
+
+Direct leak of 24 byte(s) in 1 object(s) allocated from:
+    #0 0x7fa5c5d1c42b in malloc (/usr/lib64/libasan.so.8+0x11c42b) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fa5c5278371  (<unknown module>)
+    #2 0x7fa5c5265afd  (<unknown module>)
+    #3 0x7fa5c526d335  (/lib64/libm.so.6+0xfc335)
+    #4 0x7fa5c525c442  (<unknown module>)
+    #5 0x7fa5c525829a  (<unknown module>)
+    #6 0x7fa5c52584ca  (<unknown module>)
+    #7 0x7fa5c5b52432  (/usr/lib64/libSDL2-2.0.so.0+0x12c432) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #8 0x7fa5c5a4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #9 0x000000400cd4 in main <LACON>/cpp_core/sdl_lifetime_probe.c:19
+    #10 0x7fa5c5040eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #11 0x7fa5c5040fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #12 0x000000400ac0 in _start ../sysdeps/x86_64/start.S:115
+
+Indirect leak of 272 byte(s) in 2 object(s) allocated from:
+    #0 0x7fa5c5d1b34b  (/usr/lib64/libasan.so.8+0x11b34b) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fa5c52787bc  (<unknown module>)
+    #2 0x7fa5c5278892  (<unknown module>)
+    #3 0x7fa5c52789c2  (<unknown module>)
+    #4 0x7fa5c5261896  (<unknown module>)
+    #5 0x7fa5c526a5a8  (/lib64/libm.so.6+0xf95a8)
+    #6 0x7fa5c527306f  (<unknown module>)
+    #7 0x7fa5c5273165  (<unknown module>)
+    #8 0x7fa5c5273c9e  (<unknown module>)
+    #9 0x7fa5c5274407  (<unknown module>)
+    #10 0x7fa5c5272ebc  (<unknown module>)
+    #11 0x7fa5c525b4bb  (<unknown module>)
+    #12 0x7fa5c525be6c  (<unknown module>)
+    #13 0x7fa5c525c42d  (<unknown module>)
+    #14 0x7fa5c525829a  (<unknown module>)
+    #15 0x7fa5c52584ca  (<unknown module>)
+    #16 0x7fa5c5b52467  (/usr/lib64/libSDL2-2.0.so.0+0x12c467) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #17 0x7fa5c5a4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #18 0x000000400cd4 in main <LACON>/cpp_core/sdl_lifetime_probe.c:19
+    #19 0x7fa5c5040eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #20 0x7fa5c5040fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #21 0x000000400ac0 in _start ../sysdeps/x86_64/start.S:115
+
+Indirect leak of 223 byte(s) in 1 object(s) allocated from:
+    #0 0x7fa5c5d1b34b  (/usr/lib64/libasan.so.8+0x11b34b) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fa5c52787bc  (<unknown module>)
+    #2 0x7fa5c5278892  (<unknown module>)
+    #3 0x7fa5c52789c2  (<unknown module>)
+    #4 0x7fa5c5277547  (<unknown module>)
+    #5 0x7fa5c5277a97  (<unknown module>)
+    #6 0x7fa5c52636a8  (<unknown module>)
+    #7 0x7fa5c5267b03  (<unknown module>)
+    #8 0x7fa5c5269940  (/lib64/libm.so.6+0xf8940)
+    #9 0x7fa5c526cdf7  (/lib64/libm.so.6+0xfbdf7)
+    #10 0x7fa5c525c157  (<unknown module>)
+    #11 0x7fa5c525c41b  (<unknown module>)
+    #12 0x7fa5c525829a  (<unknown module>)
+    #13 0x7fa5c52584ca  (<unknown module>)
+    #14 0x7fa5c5b52467  (/usr/lib64/libSDL2-2.0.so.0+0x12c467) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #15 0x7fa5c5a4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #16 0x000000400cd4 in main <LACON>/cpp_core/sdl_lifetime_probe.c:19
+    #17 0x7fa5c5040eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #18 0x7fa5c5040fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #19 0x000000400ac0 in _start ../sysdeps/x86_64/start.S:115
+
+Indirect leak of 223 byte(s) in 1 object(s) allocated from:
+    #0 0x7fa5c5d1b34b  (/usr/lib64/libasan.so.8+0x11b34b) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fa5c52787bc  (<unknown module>)
+    #2 0x7fa5c5278892  (<unknown module>)
+    #3 0x7fa5c52789c2  (<unknown module>)
+    #4 0x7fa5c5277547  (<unknown module>)
+    #5 0x7fa5c5277a97  (<unknown module>)
+    #6 0x7fa5c52636a8  (<unknown module>)
+    #7 0x7fa5c5267b03  (<unknown module>)
+    #8 0x7fa5c5269940  (/lib64/libm.so.6+0xf8940)
+    #9 0x7fa5c526cdf7  (/lib64/libm.so.6+0xfbdf7)
+    #10 0x7fa5c525c157  (<unknown module>)
+    #11 0x7fa5c525c41b  (<unknown module>)
+    #12 0x7fa5c525829a  (<unknown module>)
+    #13 0x7fa5c52584ca  (<unknown module>)
+    #14 0x7fa5c5b52432  (/usr/lib64/libSDL2-2.0.so.0+0x12c432) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #15 0x7fa5c5a4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #16 0x000000400cd4 in main <LACON>/cpp_core/sdl_lifetime_probe.c:19
+    #17 0x7fa5c5040eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #18 0x7fa5c5040fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #19 0x000000400ac0 in _start ../sysdeps/x86_64/start.S:115
+
+Indirect leak of 176 byte(s) in 1 object(s) allocated from:
+    #0 0x7fa5c5d1b34b  (/usr/lib64/libasan.so.8+0x11b34b) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fa5c52787bc  (<unknown module>)
+    #2 0x7fa5c5278ddf  (<unknown module>)
+    #3 0x7fa5c52631c4  (<unknown module>)
+    #4 0x7fa5c52634be  (<unknown module>)
+    #5 0x7fa5c5260d6d  (<unknown module>)
+    #6 0x7fa5c526172e  (<unknown module>)
+    #7 0x7fa5c526614f  (<unknown module>)
+    #8 0x7fa5c5269912  (/lib64/libm.so.6+0xf8912)
+    #9 0x7fa5c526cdf7  (/lib64/libm.so.6+0xfbdf7)
+    #10 0x7fa5c525c157  (<unknown module>)
+    #11 0x7fa5c525c41b  (<unknown module>)
+    #12 0x7fa5c525829a  (<unknown module>)
+    #13 0x7fa5c52584ca  (<unknown module>)
+    #14 0x7fa5c5b52467  (/usr/lib64/libSDL2-2.0.so.0+0x12c467) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #15 0x7fa5c5a4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #16 0x000000400cd4 in main <LACON>/cpp_core/sdl_lifetime_probe.c:19
+    #17 0x7fa5c5040eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #18 0x7fa5c5040fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #19 0x000000400ac0 in _start ../sysdeps/x86_64/start.S:115
+
+Indirect leak of 160 byte(s) in 1 object(s) allocated from:
+    #0 0x7fa5c5d1b34b  (/usr/lib64/libasan.so.8+0x11b34b) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fa5c52787bc  (<unknown module>)
+    #2 0x7fa5c5278ddf  (<unknown module>)
+    #3 0x7fa5c5262720  (<unknown module>)
+    #4 0x7fa5c526307f  (<unknown module>)
+    #5 0x7fa5c52634be  (<unknown module>)
+    #6 0x7fa5c5260cc0  (<unknown module>)
+    #7 0x7fa5c526172e  (<unknown module>)
+    #8 0x7fa5c526614f  (<unknown module>)
+    #9 0x7fa5c5269912  (/lib64/libm.so.6+0xf8912)
+    #10 0x7fa5c526cdf7  (/lib64/libm.so.6+0xfbdf7)
+    #11 0x7fa5c525c157  (<unknown module>)
+    #12 0x7fa5c525c41b  (<unknown module>)
+    #13 0x7fa5c525829a  (<unknown module>)
+    #14 0x7fa5c52584ca  (<unknown module>)
+    #15 0x7fa5c5b52432  (/usr/lib64/libSDL2-2.0.so.0+0x12c432) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #16 0x7fa5c5a4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #17 0x000000400cd4 in main <LACON>/cpp_core/sdl_lifetime_probe.c:19
+    #18 0x7fa5c5040eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #19 0x7fa5c5040fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #20 0x000000400ac0 in _start ../sysdeps/x86_64/start.S:115
+
+Indirect leak of 160 byte(s) in 1 object(s) allocated from:
+    #0 0x7fa5c5d1b34b  (/usr/lib64/libasan.so.8+0x11b34b) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fa5c52787bc  (<unknown module>)
+    #2 0x7fa5c5278892  (<unknown module>)
+    #3 0x7fa5c52789c2  (<unknown module>)
+    #4 0x7fa5c5277547  (<unknown module>)
+    #5 0x7fa5c5277a97  (<unknown module>)
+    #6 0x7fa5c52636a8  (<unknown module>)
+    #7 0x7fa5c5260d84  (<unknown module>)
+    #8 0x7fa5c52613cc  (<unknown module>)
+    #9 0x7fa5c5266385  (<unknown module>)
+    #10 0x7fa5c525824c  (<unknown module>)
+    #11 0x7fa5c52584ca  (<unknown module>)
+    #12 0x7fa5c5b52432  (/usr/lib64/libSDL2-2.0.so.0+0x12c432) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #13 0x7fa5c5a4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #14 0x000000400cd4 in main <LACON>/cpp_core/sdl_lifetime_probe.c:19
+    #15 0x7fa5c5040eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #16 0x7fa5c5040fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #17 0x000000400ac0 in _start ../sysdeps/x86_64/start.S:115
+
+Indirect leak of 80 byte(s) in 2 object(s) allocated from:
+    #0 0x7fa5c5d1c42b in malloc (/usr/lib64/libasan.so.8+0x11c42b) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fa5c5278a03  (<unknown module>)
+    #2 0x7fa5c526564e  (<unknown module>)
+    #3 0x7fa5c526a55a  (/lib64/libm.so.6+0xf955a)
+    #4 0x7fa5c527306f  (<unknown module>)
+    #5 0x7fa5c5273165  (<unknown module>)
+    #6 0x7fa5c5273c9e  (<unknown module>)
+    #7 0x7fa5c5274407  (<unknown module>)
+    #8 0x7fa5c5272ebc  (<unknown module>)
+    #9 0x7fa5c525b4bb  (<unknown module>)
+    #10 0x7fa5c525be6c  (<unknown module>)
+    #11 0x7fa5c525c42d  (<unknown module>)
+    #12 0x7fa5c525829a  (<unknown module>)
+    #13 0x7fa5c52584ca  (<unknown module>)
+    #14 0x7fa5c5b52467  (/usr/lib64/libSDL2-2.0.so.0+0x12c467) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #15 0x7fa5c5a4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #16 0x000000400cd4 in main <LACON>/cpp_core/sdl_lifetime_probe.c:19
+    #17 0x7fa5c5040eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #18 0x7fa5c5040fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #19 0x000000400ac0 in _start ../sysdeps/x86_64/start.S:115
+
+Indirect leak of 40 byte(s) in 1 object(s) allocated from:
+    #0 0x7fa5c5d1c42b in malloc (/usr/lib64/libasan.so.8+0x11c42b) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fa5c5278a03  (<unknown module>)
+    #2 0x7fa5c526564e  (<unknown module>)
+    #3 0x7fa5c526635d  (<unknown module>)
+    #4 0x7fa5c525824c  (<unknown module>)
+    #5 0x7fa5c52584ca  (<unknown module>)
+    #6 0x7fa5c5b52432  (/usr/lib64/libSDL2-2.0.so.0+0x12c432) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #7 0x7fa5c5a4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #8 0x000000400cd4 in main <LACON>/cpp_core/sdl_lifetime_probe.c:19
+    #9 0x7fa5c5040eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #10 0x7fa5c5040fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #11 0x000000400ac0 in _start ../sysdeps/x86_64/start.S:115
+
+Indirect leak of 24 byte(s) in 1 object(s) allocated from:
+    #0 0x7fa5c5d1c42b in malloc (/usr/lib64/libasan.so.8+0x11c42b) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fa5c5278371  (<unknown module>)
+    #2 0x7fa5c525844d  (<unknown module>)
+    #3 0x7fa5c5b52432  (/usr/lib64/libSDL2-2.0.so.0+0x12c432) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #4 0x7fa5c5a4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #5 0x000000400cd4 in main <LACON>/cpp_core/sdl_lifetime_probe.c:19
+    #6 0x7fa5c5040eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #7 0x7fa5c5040fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #8 0x000000400ac0 in _start ../sysdeps/x86_64/start.S:115
+
+Indirect leak of 24 byte(s) in 1 object(s) allocated from:
+    #0 0x7fa5c5d1c42b in malloc (/usr/lib64/libasan.so.8+0x11c42b) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fa5c52783d5  (<unknown module>)
+    #2 0x7fa5c527222c  (<unknown module>)
+    #3 0x7fa5c5b52413  (/usr/lib64/libSDL2-2.0.so.0+0x12c413) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #4 0x7fa5c5a4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #5 0x000000400cd4 in main <LACON>/cpp_core/sdl_lifetime_probe.c:19
+    #6 0x7fa5c5040eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #7 0x7fa5c5040fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #8 0x000000400ac0 in _start ../sysdeps/x86_64/start.S:115
+
+SUMMARY: AddressSanitizer: 2942 byte(s) leaked in 34 allocation(s).

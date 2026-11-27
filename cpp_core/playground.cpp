@@ -38,18 +38,25 @@ static void clicked(Event &event,void *context)
 static uint64_t now_ns() { timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return (uint64_t)t.tv_sec*1000000000+t.tv_nsec; }
 int main(int argc,char **argv)
 {
-    bool test=false;const char *output=nullptr;
+    bool test=false,headless=false;const char *output=nullptr;
     for(int i=1;i<argc;++i) {
         if(!strcmp(argv[i],"--test")) test=true;
+        else if(!strcmp(argv[i],"--headless")) headless=true;
         else if(!strcmp(argv[i],"--output") && i+1<argc) output=argv[++i];
         else return 2;
     }
+    if(headless && !test) return 2;
     test_mode=test;
     if(output) mkdir(output,0755);
-    CHECK(SDL_Init(SDL_INIT_VIDEO)==0);
-    SDL_Window *window=SDL_CreateWindow("Lacon native C++ experiment",0,0,800,480,0);CHECK(window);
-    SDL_Renderer *renderer=SDL_CreateRenderer(window,-1,SDL_RENDERER_SOFTWARE);CHECK(renderer);
-    SDL_Texture *texture=SDL_CreateTexture(renderer,SDL_PIXELFORMAT_ARGB8888,SDL_TEXTUREACCESS_STREAMING,800,480);CHECK(texture);
+    SDL_Window *window=nullptr;
+    SDL_Renderer *renderer=nullptr;
+    SDL_Texture *texture=nullptr;
+    if(!headless) {
+        CHECK(SDL_Init(SDL_INIT_VIDEO)==0);
+        window=SDL_CreateWindow("Lacon native C++ experiment",0,0,800,480,0);CHECK(window);
+        renderer=SDL_CreateRenderer(window,-1,SDL_RENDERER_SOFTWARE);CHECK(renderer);
+        texture=SDL_CreateTexture(renderer,SDL_PIXELFORMAT_ARGB8888,SDL_TEXTUREACCESS_STREAMING,800,480);CHECK(texture);
+    }
     init_image();
     {
         Display display(800,480);CHECK(display.valid());
@@ -83,7 +90,7 @@ int main(int argc,char **argv)
         bool running=true, pointer_down=false;unsigned scene=0;uint64_t render_ns=0;unsigned renders=0;
         while(running) {
             SDL_Event e;
-            while(SDL_PollEvent(&e)) {
+            while(!headless && SDL_PollEvent(&e)) {
                 if(e.type==SDL_QUIT || (e.type==SDL_KEYDOWN && e.key.keysym.sym==SDLK_ESCAPE)) running=false;
                 if(e.type==SDL_MOUSEBUTTONDOWN && e.button.button==SDL_BUTTON_LEFT) pointer_down=true;
                 if(e.type==SDL_MOUSEBUTTONUP && e.button.button==SDL_BUTTON_LEFT) {
@@ -93,7 +100,9 @@ int main(int argc,char **argv)
             }
             uint64_t begin=now_ns();CHECK(display.refresh());render_ns+=now_ns()-begin;++renders;
             const lv_draw_buf_t *buffer=display.buffer();
-            SDL_UpdateTexture(texture,nullptr,buffer->data,buffer->header.stride);SDL_RenderCopy(renderer,texture,nullptr,nullptr);SDL_RenderPresent(renderer);
+            if(!headless) {
+                SDL_UpdateTexture(texture,nullptr,buffer->data,buffer->header.stride);SDL_RenderCopy(renderer,texture,nullptr,nullptr);SDL_RenderPresent(renderer);
+            }
             if(output) CHECK(capture(buffer,output,scene));
             if(test) {
                 // Compare incremental refresh with a full redraw at identical input.
@@ -105,9 +114,12 @@ int main(int argc,char **argv)
                     CHECK(panel->frame(40,40,210,150));CHECK(a->front());CHECK(b->visible(false));
                     CHECK(label->text("Changed text"));CHECK(image->frame(430,160,32,32));
                     Object *subtree=Object::create(display,root);CHECK(subtree);CHECK(Custom::create(display,subtree));CHECK(subtree->destroy());CHECK(deaths==1);
-                    SDL_Event click{};click.type=SDL_MOUSEBUTTONDOWN;click.button.button=SDL_BUTTON_LEFT;
-                    click.button.x=340;click.button.y=55;CHECK(SDL_PushEvent(&click)==1);
-                    click.type=SDL_MOUSEBUTTONUP;CHECK(SDL_PushEvent(&click)==1);
+                    if(headless) CHECK(display.click(340,55));
+                    else {
+                        SDL_Event click{};click.type=SDL_MOUSEBUTTONDOWN;click.button.button=SDL_BUTTON_LEFT;
+                        click.button.x=340;click.button.y=55;CHECK(SDL_PushEvent(&click)==1);
+                        click.type=SDL_MOUSEBUTTONUP;CHECK(SDL_PushEvent(&click)==1);
+                    }
                 }
                 else { CHECK(clicks==1);running=false; }
                 ++scene;
@@ -119,6 +131,8 @@ int main(int argc,char **argv)
     }
     CHECK(allocation_stats().live==0);
     std::printf("allocator_live=%zu peak=%zu\n",allocation_stats().live,allocation_stats().peak);
-    SDL_DestroyTexture(texture);SDL_DestroyRenderer(renderer);SDL_DestroyWindow(window);SDL_Quit();
+    if(!headless) {
+        SDL_DestroyTexture(texture);SDL_DestroyRenderer(renderer);SDL_DestroyWindow(window);SDL_Quit();
+    }
     return 0;
 }

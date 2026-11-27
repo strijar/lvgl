@@ -1,0 +1,23 @@
+{
+  "reference_commit": "85aa60d18b3d5e5588d7b247abf90198f07c8a63",
+  "scenes": 3,
+  "exact_png_match": true,
+  "original_object_model_symbols": false,
+  "normalized_channel": "XRGB unused byte converted to alpha 255; row padding excluded",
+  "images": {
+    "scene-0.png": "c896a0cd84dc54918059534a6f0aecf121f04aa0b3f29f867f324b4296c6ab11",
+    "scene-1.png": "8f7ac5bd0eed4e47dc361344f89ce721d8a0861473138b4e24edaf3603e513fd",
+    "scene-2.png": "59447a3831bd628665004d1aaebc5a22b05e2f91bf8f83beff72877196c1b542"
+  },
+  "raw_images": {
+    "scene-0.rgba": "93a82e5fab3792aabeda6869605ef3c05e154364e8b59f2a187759ed23b35dc3",
+    "scene-1.rgba": "7c8879b7712cbadf7eac212d3a621668330ef47d30e37384ff4e1017a572b449",
+    "scene-2.rgba": "1fd3f6690314f5fc4d73ff35f3cdd0e58caa840b8370f423db4506bf9626477d"
+  },
+  "task_images": {
+    "scene-0.png": "6ee32201ff97588e89296003c45c8861128e6b3c0f06a6befeca28686e9e597f",
+    "scene-0.rgba": "e702da25c4dc33a0e2b6ef8bc690414d712881f9b2bfbc94cffe4ee9db09931d"
+  },
+  "exact_task_trace_match": true,
+  "task_trace_sha256": "1ca798dbbfe78b47ebc57bc85b5983a39b62a4e65b2195f730cba19eeeee2f17"
+}
