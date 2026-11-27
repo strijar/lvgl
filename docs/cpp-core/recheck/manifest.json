@@ -1,0 +1,74 @@
+{
+  "base_commit": "19bea0d5d1fc7499e8fb4f6ca682d9b63ee8e33e",
+  "source_sha256": {
+    "cpp_core/CMakeLists.txt": "6f5995570700311df8acc8f7f5f226ef754826ebe79fc800958dd568e5d35a85",
+    "cpp_core/object.cpp": "382cf21aedf46ed9546674207537920ff7fbac14bdc1cafea36c67cca44e12c0",
+    "cpp_core/lacon.h": "6f2561ca94f7da7c1e089e8cbcf333150a3ff32ef47a962e1653215d6a2b64d2",
+    "cpp_core/creation_rejection.cpp": "3d3a74f663fa8d9c0bf0bce7d402366012402ad265c8f6075c28a64f2df745f7",
+    "cpp_core/runtime.c": "a6f0663fb353656b51db4ced5283d97a38a92df82c3884097076dc98b3a1dd75",
+    "cpp_core/playground.cpp": "710f4ec21aa0c5a4882cd77bde7521ac0e78e137dfb2b9a78f23e2dce2f0ea7a",
+    "cpp_core/reference/reference.c": "610753b2bbe6768877d2b66d0249a1e9cbf4bf96b4e5c70577d614439ac63a59",
+    "cpp_core/compare.py": "d6a96ef9ea5d8e7c7454261559d31803ff80221d215f874ab2fb05674f3550a5",
+    "cpp_core/fixture.h": "4f9aea1696dc1342d440996baf3f396144253c5e31fd85b89ca1dffe2a881de1",
+    "cpp_core/capture.h": "6dd7d0fe11d402351502b737f919055287176e627e3a2a7b54fe83d8a114f414",
+    "cpp_core/allocation.c": "43713032b66c5b2e03ac2360d6d8e14a8b7e767fbfa07fd1ff9db6864b3dbd68"
+  },
+  "host": "x86_64 Linux 6.4.0-150600.23.25-default",
+  "compiler": "gcc-12 (SUSE Linux) 12.3.0",
+  "cmake": "3.28.3",
+  "ninja": "1.10.0",
+  "sdl2": "2.28.5",
+  "python": "3.11.15",
+  "libc": "glibc 2.38",
+  "build_type": "Release",
+  "cpp_flags": "-std=c++17 -O3 -DNDEBUG -fno-exceptions -fno-rtti -ffunction-sections -fdata-sections",
+  "link_flags": "--gc-sections",
+  "reference_commit": "85aa60d18b3d5e5588d7b247abf90198f07c8a63",
+  "native_config_sha256": "64037ef2b4507dc798f248bbc7315f4242330b0dbae403c6893fa0e0c48b7d09",
+  "reference_config_sha256": "5f184749a62373d56a834ce4108d9055cb846ae8e9c1bfe741c139747901cc6f",
+  "libraries": {
+    "native_objects": {
+      "archive_bytes": 42824,
+      "text_data_bss": [
+        13852,
+        0,
+        2
+      ]
+    },
+    "retained_c_renderer": {
+      "archive_bytes": 1571466,
+      "text_data_bss": [
+        629882,
+        8,
+        1948
+      ]
+    },
+    "c_reference": {
+      "archive_bytes": 2196054,
+      "text_data_bss": [
+        939249,
+        184,
+        917
+      ]
+    }
+  },
+  "sizeof": {
+    "Object": 80,
+    "Label": 88,
+    "Button": 80,
+    "Image": 88
+  },
+  "tree_usable_bytes": 960,
+  "tree_allocations": 11,
+  "tree_reallocations": 8,
+  "allocator_live_after_deinit": 0,
+  "release_ctest": "4/4 PASS",
+  "core_without_sdl_ctest": "3/3 PASS",
+  "baseline_ctest": "1/1 PASS",
+  "asan_ubsan_detect_leaks_0": "4/4 PASS and capture PASS",
+  "core_asan_ubsan_lsan": "3/3 PASS outside sandbox",
+  "full_lsan": "FAIL: SDL_Init path, 2942 bytes in 34 allocations; reproduced without Lacon",
+  "exact_png_match": "3/3 native vs upstream and stored PNGs; sanitizer capture hashes also match",
+  "arm": "not rerun; not executed",
+  "visible_sdl": "not tested; dummy driver"
+}

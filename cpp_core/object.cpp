@@ -37,7 +37,8 @@ Object::Object(Display &d) : display_(d), parent_(nullptr), children_(nullptr), 
     callback_(nullptr), context_(nullptr), bounds_{0,0,-1,-1}, count_(0), hidden_(false), attached_(false) {}
 Object::~Object()
 {
-    if(display_.rendering_ || display_.event_depth_) std::abort();
+    // A failed finish() must be able to destroy its unpublished object.
+    if(attached_ && (display_.rendering_ || display_.event_depth_)) std::abort();
     while(count_) delete children_[count_-1];
     lv_free(children_);
     if(parent_) {

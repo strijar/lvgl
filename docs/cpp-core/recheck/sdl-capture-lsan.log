@@ -1,0 +1,327 @@
+
+=================================================================
+==13555==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 520 byte(s) in 13 object(s) allocated from:
+    #0 0x7fb7bfd1c42b in malloc (/usr/lib64/libasan.so.8+0x11c42b) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fb7bf8e0aa1  (<unknown module>)
+    #2 0x7fb7bf8d41f4  (<unknown module>)
+    #3 0x7fb7bfb52413  (/usr/lib64/libSDL2-2.0.so.0+0x12c413) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #4 0x7fb7bfa4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #5 0x0000004047f7 in main <LACON>/cpp_core/playground.cpp:49
+    #6 0x7fb7bea40eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #7 0x7fb7bea40fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #8 0x000000401f20 in _start ../sysdeps/x86_64/start.S:115
+
+Direct leak of 368 byte(s) in 2 object(s) allocated from:
+    #0 0x7fb7bfd1bda3 in calloc (/usr/lib64/libasan.so.8+0x11bda3) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fb7bf8c75b4  (<unknown module>)
+    #2 0x7fb7bf8cc55a  (<unknown module>)
+    #3 0x7fb7bf8d506f  (<unknown module>)
+    #4 0x7fb7bf8d5165  (<unknown module>)
+    #5 0x7fb7bf8d5c9e  (<unknown module>)
+    #6 0x7fb7bf8d6407  (<unknown module>)
+    #7 0x7fb7bf8d4ebc  (<unknown module>)
+    #8 0x7fb7bf8bd4bb  (<unknown module>)
+    #9 0x7fb7bf8bde6c  (<unknown module>)
+    #10 0x7fb7bf8be42d  (<unknown module>)
+    #11 0x7fb7bf8ba29a  (<unknown module>)
+    #12 0x7fb7bf8ba4ca  (<unknown module>)
+    #13 0x7fb7bfb52467  (/usr/lib64/libSDL2-2.0.so.0+0x12c467) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #14 0x7fb7bfa4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #15 0x0000004047f7 in main <LACON>/cpp_core/playground.cpp:49
+    #16 0x7fb7bea40eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #17 0x7fb7bea40fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #18 0x000000401f20 in _start ../sysdeps/x86_64/start.S:115
+
+Direct leak of 184 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb7bfd1bda3 in calloc (/usr/lib64/libasan.so.8+0x11bda3) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fb7bf8c75b4  (<unknown module>)
+    #2 0x7fb7bf8c835d  (<unknown module>)
+    #3 0x7fb7bf8ba24c  (<unknown module>)
+    #4 0x7fb7bf8ba4ca  (<unknown module>)
+    #5 0x7fb7bfb52432  (/usr/lib64/libSDL2-2.0.so.0+0x12c432) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #6 0x7fb7bfa4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #7 0x0000004047f7 in main <LACON>/cpp_core/playground.cpp:49
+    #8 0x7fb7bea40eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #9 0x7fb7bea40fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #10 0x000000401f20 in _start ../sysdeps/x86_64/start.S:115
+
+Direct leak of 184 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb7bfd1bda3 in calloc (/usr/lib64/libasan.so.8+0x11bda3) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fb7bf8c75b4  (<unknown module>)
+    #2 0x7fb7bf8cb8c6  (<unknown module>)
+    #3 0x7fb7bf8cedf7  (<unknown module>)
+    #4 0x7fb7bf8be157  (<unknown module>)
+    #5 0x7fb7bf8be41b  (<unknown module>)
+    #6 0x7fb7bf8ba29a  (<unknown module>)
+    #7 0x7fb7bf8ba4ca  (<unknown module>)
+    #8 0x7fb7bfb52432  (/usr/lib64/libSDL2-2.0.so.0+0x12c432) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #9 0x7fb7bfa4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #10 0x0000004047f7 in main <LACON>/cpp_core/playground.cpp:49
+    #11 0x7fb7bea40eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #12 0x7fb7bea40fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #13 0x000000401f20 in _start ../sysdeps/x86_64/start.S:115
+
+Direct leak of 184 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb7bfd1bda3 in calloc (/usr/lib64/libasan.so.8+0x11bda3) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fb7bf8c75b4  (<unknown module>)
+    #2 0x7fb7bf8cc55a  (<unknown module>)
+    #3 0x7fb7bf8d506f  (<unknown module>)
+    #4 0x7fb7bf8d5165  (<unknown module>)
+    #5 0x7fb7bf8d5c9e  (<unknown module>)
+    #6 0x7fb7bf8d6407  (<unknown module>)
+    #7 0x7fb7bf8d4ebc  (<unknown module>)
+    #8 0x7fb7bf8bd4bb  (<unknown module>)
+    #9 0x7fb7bf8bde6c  (<unknown module>)
+    #10 0x7fb7bf8be42d  (<unknown module>)
+    #11 0x7fb7bf8ba29a  (<unknown module>)
+    #12 0x7fb7bf8ba4ca  (<unknown module>)
+    #13 0x7fb7bfb52432  (/usr/lib64/libSDL2-2.0.so.0+0x12c432) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #14 0x7fb7bfa4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #15 0x0000004047f7 in main <LACON>/cpp_core/playground.cpp:49
+    #16 0x7fb7bea40eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #17 0x7fb7bea40fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #18 0x000000401f20 in _start ../sysdeps/x86_64/start.S:115
+
+Direct leak of 38 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb7bfd1c42b in malloc (/usr/lib64/libasan.so.8+0x11c42b) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fb7bf8d858e  (<unknown module>)
+    #2 0x7fb7bf8ba6dc  (<unknown module>)
+    #3 0x7fb7bfb52432  (/usr/lib64/libSDL2-2.0.so.0+0x12c432) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #4 0x7fb7bfa4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #5 0x0000004047f7 in main <LACON>/cpp_core/playground.cpp:49
+    #6 0x7fb7bea40eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #7 0x7fb7bea40fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #8 0x000000401f20 in _start ../sysdeps/x86_64/start.S:115
+
+Direct leak of 29 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb7bfd1c42b in malloc (/usr/lib64/libasan.so.8+0x11c42b) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fb7bf8d858e  (<unknown module>)
+    #2 0x7fb7bf8ba74d  (<unknown module>)
+    #3 0x7fb7bfb52432  (/usr/lib64/libSDL2-2.0.so.0+0x12c432) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #4 0x7fb7bfa4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #5 0x0000004047f7 in main <LACON>/cpp_core/playground.cpp:49
+    #6 0x7fb7bea40eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #7 0x7fb7bea40fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #8 0x000000401f20 in _start ../sysdeps/x86_64/start.S:115
+
+Direct leak of 29 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb7bfd1c42b in malloc (/usr/lib64/libasan.so.8+0x11c42b) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fb7bf8d858e  (<unknown module>)
+    #2 0x7fb7bf8b9e64  (<unknown module>)
+    #3 0x7fb7bf8ba52a  (<unknown module>)
+    #4 0x7fb7bfb52432  (/usr/lib64/libSDL2-2.0.so.0+0x12c432) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #5 0x7fb7bfa4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #6 0x0000004047f7 in main <LACON>/cpp_core/playground.cpp:49
+    #7 0x7fb7bea40eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #8 0x7fb7bea40fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #9 0x000000401f20 in _start ../sysdeps/x86_64/start.S:115
+
+Direct leak of 24 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb7bfd1c42b in malloc (/usr/lib64/libasan.so.8+0x11c42b) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fb7bf8da371  (<unknown module>)
+    #2 0x7fb7bf8c7afd  (<unknown module>)
+    #3 0x7fb7bf8cf335  (<unknown module>)
+    #4 0x7fb7bf8be442  (<unknown module>)
+    #5 0x7fb7bf8ba29a  (<unknown module>)
+    #6 0x7fb7bf8ba4ca  (<unknown module>)
+    #7 0x7fb7bfb52432  (/usr/lib64/libSDL2-2.0.so.0+0x12c432) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #8 0x7fb7bfa4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #9 0x0000004047f7 in main <LACON>/cpp_core/playground.cpp:49
+    #10 0x7fb7bea40eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #11 0x7fb7bea40fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #12 0x000000401f20 in _start ../sysdeps/x86_64/start.S:115
+
+Indirect leak of 272 byte(s) in 2 object(s) allocated from:
+    #0 0x7fb7bfd1b34b  (/usr/lib64/libasan.so.8+0x11b34b) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fb7bf8da7bc  (<unknown module>)
+    #2 0x7fb7bf8da892  (<unknown module>)
+    #3 0x7fb7bf8da9c2  (<unknown module>)
+    #4 0x7fb7bf8c3896  (<unknown module>)
+    #5 0x7fb7bf8cc5a8  (<unknown module>)
+    #6 0x7fb7bf8d506f  (<unknown module>)
+    #7 0x7fb7bf8d5165  (<unknown module>)
+    #8 0x7fb7bf8d5c9e  (<unknown module>)
+    #9 0x7fb7bf8d6407  (<unknown module>)
+    #10 0x7fb7bf8d4ebc  (<unknown module>)
+    #11 0x7fb7bf8bd4bb  (<unknown module>)
+    #12 0x7fb7bf8bde6c  (<unknown module>)
+    #13 0x7fb7bf8be42d  (<unknown module>)
+    #14 0x7fb7bf8ba29a  (<unknown module>)
+    #15 0x7fb7bf8ba4ca  (<unknown module>)
+    #16 0x7fb7bfb52467  (/usr/lib64/libSDL2-2.0.so.0+0x12c467) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #17 0x7fb7bfa4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #18 0x0000004047f7 in main <LACON>/cpp_core/playground.cpp:49
+    #19 0x7fb7bea40eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #20 0x7fb7bea40fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #21 0x000000401f20 in _start ../sysdeps/x86_64/start.S:115
+
+Indirect leak of 223 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb7bfd1b34b  (/usr/lib64/libasan.so.8+0x11b34b) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fb7bf8da7bc  (<unknown module>)
+    #2 0x7fb7bf8da892  (<unknown module>)
+    #3 0x7fb7bf8da9c2  (<unknown module>)
+    #4 0x7fb7bf8d9547  (<unknown module>)
+    #5 0x7fb7bf8d9a97  (<unknown module>)
+    #6 0x7fb7bf8c56a8  (<unknown module>)
+    #7 0x7fb7bf8c9b03  (<unknown module>)
+    #8 0x7fb7bf8cb940  (<unknown module>)
+    #9 0x7fb7bf8cedf7  (<unknown module>)
+    #10 0x7fb7bf8be157  (<unknown module>)
+    #11 0x7fb7bf8be41b  (<unknown module>)
+    #12 0x7fb7bf8ba29a  (<unknown module>)
+    #13 0x7fb7bf8ba4ca  (<unknown module>)
+    #14 0x7fb7bfb52467  (/usr/lib64/libSDL2-2.0.so.0+0x12c467) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #15 0x7fb7bfa4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #16 0x0000004047f7 in main <LACON>/cpp_core/playground.cpp:49
+    #17 0x7fb7bea40eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #18 0x7fb7bea40fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #19 0x000000401f20 in _start ../sysdeps/x86_64/start.S:115
+
+Indirect leak of 223 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb7bfd1b34b  (/usr/lib64/libasan.so.8+0x11b34b) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fb7bf8da7bc  (<unknown module>)
+    #2 0x7fb7bf8da892  (<unknown module>)
+    #3 0x7fb7bf8da9c2  (<unknown module>)
+    #4 0x7fb7bf8d9547  (<unknown module>)
+    #5 0x7fb7bf8d9a97  (<unknown module>)
+    #6 0x7fb7bf8c56a8  (<unknown module>)
+    #7 0x7fb7bf8c9b03  (<unknown module>)
+    #8 0x7fb7bf8cb940  (<unknown module>)
+    #9 0x7fb7bf8cedf7  (<unknown module>)
+    #10 0x7fb7bf8be157  (<unknown module>)
+    #11 0x7fb7bf8be41b  (<unknown module>)
+    #12 0x7fb7bf8ba29a  (<unknown module>)
+    #13 0x7fb7bf8ba4ca  (<unknown module>)
+    #14 0x7fb7bfb52432  (/usr/lib64/libSDL2-2.0.so.0+0x12c432) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #15 0x7fb7bfa4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #16 0x0000004047f7 in main <LACON>/cpp_core/playground.cpp:49
+    #17 0x7fb7bea40eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #18 0x7fb7bea40fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #19 0x000000401f20 in _start ../sysdeps/x86_64/start.S:115
+
+Indirect leak of 176 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb7bfd1b34b  (/usr/lib64/libasan.so.8+0x11b34b) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fb7bf8da7bc  (<unknown module>)
+    #2 0x7fb7bf8daddf  (<unknown module>)
+    #3 0x7fb7bf8c51c4  (<unknown module>)
+    #4 0x7fb7bf8c54be  (<unknown module>)
+    #5 0x7fb7bf8c2d6d  (<unknown module>)
+    #6 0x7fb7bf8c372e  (<unknown module>)
+    #7 0x7fb7bf8c814f  (<unknown module>)
+    #8 0x7fb7bf8cb912  (<unknown module>)
+    #9 0x7fb7bf8cedf7  (<unknown module>)
+    #10 0x7fb7bf8be157  (<unknown module>)
+    #11 0x7fb7bf8be41b  (<unknown module>)
+    #12 0x7fb7bf8ba29a  (<unknown module>)
+    #13 0x7fb7bf8ba4ca  (<unknown module>)
+    #14 0x7fb7bfb52467  (/usr/lib64/libSDL2-2.0.so.0+0x12c467) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #15 0x7fb7bfa4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #16 0x0000004047f7 in main <LACON>/cpp_core/playground.cpp:49
+    #17 0x7fb7bea40eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #18 0x7fb7bea40fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #19 0x000000401f20 in _start ../sysdeps/x86_64/start.S:115
+
+Indirect leak of 160 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb7bfd1b34b  (/usr/lib64/libasan.so.8+0x11b34b) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fb7bf8da7bc  (<unknown module>)
+    #2 0x7fb7bf8daddf  (<unknown module>)
+    #3 0x7fb7bf8c4720  (<unknown module>)
+    #4 0x7fb7bf8c507f  (<unknown module>)
+    #5 0x7fb7bf8c54be  (<unknown module>)
+    #6 0x7fb7bf8c2cc0  (<unknown module>)
+    #7 0x7fb7bf8c372e  (<unknown module>)
+    #8 0x7fb7bf8c814f  (<unknown module>)
+    #9 0x7fb7bf8cb912  (<unknown module>)
+    #10 0x7fb7bf8cedf7  (<unknown module>)
+    #11 0x7fb7bf8be157  (<unknown module>)
+    #12 0x7fb7bf8be41b  (<unknown module>)
+    #13 0x7fb7bf8ba29a  (<unknown module>)
+    #14 0x7fb7bf8ba4ca  (<unknown module>)
+    #15 0x7fb7bfb52432  (/usr/lib64/libSDL2-2.0.so.0+0x12c432) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #16 0x7fb7bfa4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #17 0x0000004047f7 in main <LACON>/cpp_core/playground.cpp:49
+    #18 0x7fb7bea40eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #19 0x7fb7bea40fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #20 0x000000401f20 in _start ../sysdeps/x86_64/start.S:115
+
+Indirect leak of 160 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb7bfd1b34b  (/usr/lib64/libasan.so.8+0x11b34b) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fb7bf8da7bc  (<unknown module>)
+    #2 0x7fb7bf8da892  (<unknown module>)
+    #3 0x7fb7bf8da9c2  (<unknown module>)
+    #4 0x7fb7bf8d9547  (<unknown module>)
+    #5 0x7fb7bf8d9a97  (<unknown module>)
+    #6 0x7fb7bf8c56a8  (<unknown module>)
+    #7 0x7fb7bf8c2d84  (<unknown module>)
+    #8 0x7fb7bf8c33cc  (<unknown module>)
+    #9 0x7fb7bf8c8385  (<unknown module>)
+    #10 0x7fb7bf8ba24c  (<unknown module>)
+    #11 0x7fb7bf8ba4ca  (<unknown module>)
+    #12 0x7fb7bfb52432  (/usr/lib64/libSDL2-2.0.so.0+0x12c432) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #13 0x7fb7bfa4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #14 0x0000004047f7 in main <LACON>/cpp_core/playground.cpp:49
+    #15 0x7fb7bea40eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #16 0x7fb7bea40fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #17 0x000000401f20 in _start ../sysdeps/x86_64/start.S:115
+
+Indirect leak of 80 byte(s) in 2 object(s) allocated from:
+    #0 0x7fb7bfd1c42b in malloc (/usr/lib64/libasan.so.8+0x11c42b) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fb7bf8daa03  (<unknown module>)
+    #2 0x7fb7bf8c764e  (<unknown module>)
+    #3 0x7fb7bf8cc55a  (<unknown module>)
+    #4 0x7fb7bf8d506f  (<unknown module>)
+    #5 0x7fb7bf8d5165  (<unknown module>)
+    #6 0x7fb7bf8d5c9e  (<unknown module>)
+    #7 0x7fb7bf8d6407  (<unknown module>)
+    #8 0x7fb7bf8d4ebc  (<unknown module>)
+    #9 0x7fb7bf8bd4bb  (<unknown module>)
+    #10 0x7fb7bf8bde6c  (<unknown module>)
+    #11 0x7fb7bf8be42d  (<unknown module>)
+    #12 0x7fb7bf8ba29a  (<unknown module>)
+    #13 0x7fb7bf8ba4ca  (<unknown module>)
+    #14 0x7fb7bfb52467  (/usr/lib64/libSDL2-2.0.so.0+0x12c467) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #15 0x7fb7bfa4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #16 0x0000004047f7 in main <LACON>/cpp_core/playground.cpp:49
+    #17 0x7fb7bea40eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #18 0x7fb7bea40fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #19 0x000000401f20 in _start ../sysdeps/x86_64/start.S:115
+
+Indirect leak of 40 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb7bfd1c42b in malloc (/usr/lib64/libasan.so.8+0x11c42b) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fb7bf8daa03  (<unknown module>)
+    #2 0x7fb7bf8c764e  (<unknown module>)
+    #3 0x7fb7bf8c835d  (<unknown module>)
+    #4 0x7fb7bf8ba24c  (<unknown module>)
+    #5 0x7fb7bf8ba4ca  (<unknown module>)
+    #6 0x7fb7bfb52432  (/usr/lib64/libSDL2-2.0.so.0+0x12c432) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #7 0x7fb7bfa4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #8 0x0000004047f7 in main <LACON>/cpp_core/playground.cpp:49
+    #9 0x7fb7bea40eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #10 0x7fb7bea40fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #11 0x000000401f20 in _start ../sysdeps/x86_64/start.S:115
+
+Indirect leak of 24 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb7bfd1c42b in malloc (/usr/lib64/libasan.so.8+0x11c42b) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fb7bf8da371  (<unknown module>)
+    #2 0x7fb7bf8ba44d  (<unknown module>)
+    #3 0x7fb7bfb52432  (/usr/lib64/libSDL2-2.0.so.0+0x12c432) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #4 0x7fb7bfa4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #5 0x0000004047f7 in main <LACON>/cpp_core/playground.cpp:49
+    #6 0x7fb7bea40eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #7 0x7fb7bea40fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #8 0x000000401f20 in _start ../sysdeps/x86_64/start.S:115
+
+Indirect leak of 24 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb7bfd1c42b in malloc (/usr/lib64/libasan.so.8+0x11c42b) (BuildId: 2153e8ee81fc5d1d9b9e38d0f194b388f6eaf3d4)
+    #1 0x7fb7bf8da3d5  (<unknown module>)
+    #2 0x7fb7bf8d422c  (<unknown module>)
+    #3 0x7fb7bfb52413  (/usr/lib64/libSDL2-2.0.so.0+0x12c413) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #4 0x7fb7bfa4e624  (/usr/lib64/libSDL2-2.0.so.0+0x28624) (BuildId: 7c2069730d834158381b28a41740c45563f8d541)
+    #5 0x0000004047f7 in main <LACON>/cpp_core/playground.cpp:49
+    #6 0x7fb7bea40eeb in __libc_start_call_main (/lib64/libc.so.6+0x40eeb) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #7 0x7fb7bea40fb4 in __libc_start_main_alias_2 (/lib64/libc.so.6+0x40fb4) (BuildId: 4f849c7c3d8ac76c5b3bafcb925d42a5e83bc222)
+    #8 0x000000401f20 in _start ../sysdeps/x86_64/start.S:115
+
+SUMMARY: AddressSanitizer: 2942 byte(s) leaked in 34 allocation(s).

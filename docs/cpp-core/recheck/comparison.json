@@ -1,0 +1,12 @@
+{
+  "reference_commit": "85aa60d18b3d5e5588d7b247abf90198f07c8a63",
+  "scenes": 3,
+  "exact_png_match": true,
+  "original_object_model_symbols": false,
+  "normalized_channel": "XRGB unused byte converted to alpha 255",
+  "images": {
+    "scene-0.png": "c896a0cd84dc54918059534a6f0aecf121f04aa0b3f29f867f324b4296c6ab11",
+    "scene-1.png": "8f7ac5bd0eed4e47dc361344f89ce721d8a0861473138b4e24edaf3603e513fd",
+    "scene-2.png": "59447a3831bd628665004d1aaebc5a22b05e2f91bf8f83beff72877196c1b542"
+  }
+}

@@ -1,6 +1,6 @@
 # Lacon: эксперимент с нативным C++ ядром
 
-Этап 2, WIP, 2026-11-27. Работа остановлена по просьбе пользователя перед завершением финальной проверки и сверки отчёта. Эксперимент подтверждает рабочую границу: нативное дерево C++ создаёт исходные draw descriptors/tasks/layers, а сохранённый C software renderer рисует их. Это ограниченное экспериментальное API, не перенос всех возможностей LVGL.
+Этап 2, WIP, 2026-11-27. Сверка возобновлена и выполнена на другом host; оставшиеся критерии перечислены ниже. Эксперимент подтверждает рабочую границу: нативное дерево C++ создаёт исходные draw descriptors/tasks/layers, а сохранённый C software renderer рисует их. Это ограниченное экспериментальное API, не перенос всех возможностей LVGL.
 
 ## Исходная точка
 
@@ -151,7 +151,7 @@ SDL_VIDEODRIVER=dummy ASAN_OPTIONS=detect_leaks=1 UBSAN_OPTIONS=halt_on_error=1 
   build/cpp-asan/lacon_cpp_playground --test --output build/cpp-asan/images
 ```
 
-Результат: Release CTest 3/3 PASS (renderer without objects, tree alternatives, native UI); ASan/UBSan/LeakSanitizer PASS, включая capture. Для LSan нужен host без ptrace-ограничения sandbox. Проверены отказ Object allocation и realloc при attach без изменения дерева/утечки; виртуальный деструктор пользовательского ребёнка; запрет destroy в click/draw; запрет geometry/style mutation в draw; SDL mouse down/up → callback; move/resize/z-order/visibility/text; равенство incremental и full redraw. Не все варианты вложенных событий и OOM проверены.
+Исторический завершённый прогон до WIP: Release CTest 3/3 PASS (renderer without objects, tree alternatives, native UI); ASan/UBSan/LeakSanitizer PASS, включая capture. Для LSan нужен host без ptrace-ограничения sandbox. Проверены отказ Object allocation и realloc при attach без изменения дерева/утечки; виртуальный деструктор пользовательского ребёнка; запрет destroy в click/draw; запрет geometry/style mutation в draw; SDL mouse down/up → callback; move/resize/z-order/visibility/text; равенство incremental и full redraw. Не все варианты вложенных событий и OOM проверены.
 
 Comparison: **3/3 PNG совпадают точно**, включая clipping, текст, RAM image, пользовательские primitives, RGB/ARGB group layer и динамические изменения. XRGB unused byte нормализован в alpha=255; RGB не изменяется. [Сырые результаты](docs/cpp-core/comparison.json), [изображения](docs/cpp-core/scene-0.png). Проверка symbol table подтверждает отсутствие исходного Object/class model.
 
@@ -169,7 +169,7 @@ GCC Buildroot 12.3.0: сборка C++ ядра и retained NEON C renderer PASS
 
 ## Измерения и выводы
 
-Сырые размеры/flags — [manifest.json](docs/cpp-core/manifest.json), дерево — [tree.csv](docs/cpp-core/tree.csv), timing/allocations — [native.log](docs/cpp-core/native.log) и [reference.log](docs/cpp-core/reference.log).
+Исторический снимок до финальных уточнений WIP (GCC 9.4.0; не размеры текущего бинарника): сырые размеры/flags — [manifest.json](docs/cpp-core/manifest.json), дерево — [tree.csv](docs/cpp-core/tree.csv), timing/allocations — [native.log](docs/cpp-core/native.log) и [reference.log](docs/cpp-core/reference.log).
 
 Host sizeof: Object=80, Label=88, Button=80, Image=88 bytes. Для сравнения исходный C baseline: lv_obj_t=72, lv_label_t=136, lv_button_t=72, lv_image_t=128. У C отдельно выделяется spec_attr; sizeof не показывает полный footprint. Нативный Object не обязан быть меньше каждого C base object.
 
@@ -183,4 +183,37 @@ Host sizeof: Object=80, Label=88, Button=80, Image=88 bytes. Для сравне
 
 Полная адаптация Flex/Grid, state selectors, local styles, темы, transforms, input groups, timers/animation, task-added events, deferred destruction и Python не выполнена. Полный C++ lifecycle protocol из ARCHITECTURE.md остаётся предложением; эксперимент вместо него явно запрещает опасные моменты удаления. Корректность подтверждена перечисленными сценами, не всеми комбинациями LVGL. Измерения/изображения не замораживают будущий API.
 
-Этап 2 пока не закрыт формально: финальный прогон прерван пользователем. Приведённые PASS относятся к завершённым ранее прогонам; сохранённые измерения — к снимку до последних уточнений защит и CMake. Нужно сверить отчёт с окончательной версией, не повторяя проверки без необходимости. Следующее архитектурное задание — исследование генерации Python API до массового переноса виджетов. Генератор, массовый перенос и полная переработка стилей здесь не начинались.
+Этап 2 не закрыт: DRAW_TASK_ADDED с временной подписью пока отсутствует, явный trace task ordering и сравнение raw buffers между C/native не реализованы. Три PNG подтверждают только перечисленные сцены. Полный SDL LSan на новом host выявил внешнюю утечку; подробности повторной сверки ниже. Следующее архитектурное задание — исследование генерации Python API до массового переноса виджетов. Генератор, массовый перенос и полная переработка стилей здесь не начинались.
+
+
+## Повторная сверка на другом рабочем месте
+
+Исходная точка — `19bea0d5d`; hashes проверенных файлов и фактические результаты сохранены в [recheck/manifest.json](docs/cpp-core/recheck/manifest.json). Linux x86-64, GCC 12.3.0 (SUSE), glibc 2.38, CMake 3.28.3, Ninja 1.10.0, SDL2 2.28.5, Python 3.11.15. Системные `cc/c++` здесь указывают на GCC 7.5, `python3` — на 3.6.15, поэтому явно использованы `-DCMAKE_C_COMPILER=gcc-12 -DCMAKE_CXX_COMPILER=g++-12` и `python3.11`. Python 3.6 не поддерживает аргументы subprocess скрипта comparison; первый запуск с ним завершился TypeError до запуска сцен.
+
+При чтении кода найдено противоречие контракту: `finish()` отвергает создание во время callback/render, но cleanup вызывал безусловный abort в базовом деструкторе. Guard теперь относится только к опубликованным (`attached_`) объектам. Неприкреплённый объект очищается обычной цепочкой деструкторов, не изменяя дерево. Новый `creation_rejection` сначала воспроизвёл abort, затем прошёл для Object/Label/Button/Image и пользовательского Probe в click и draw. Проверены parent/self destroy rejection, вложенные click/refresh, сохранность дерева, повторное создание после callback и нулевой остаток allocator. Новых аллокаций в библиотеку исправление не добавляет; rollback освобождает существующие временные allocations factory в том же UI-потоке.
+
+| Проверка | Результат |
+|---|---|
+| Release SDL CTest | 4/4 PASS |
+| Release без SDL (`LACON_CPP_PLAYGROUND=OFF`) | 3/3 PASS |
+| Исходный C Playground CTest | 1/1 PASS |
+| Native vs внешний исходный LVGL, Python 3.11 | 3/3 точных PNG, исходных object-model symbols нет |
+| Native и ASan capture vs сохранённые PNG | Все SHA-256 совпали; эталоны не менялись |
+| Ядро без SDL, ASan/UBSan/LSan | 3/3 PASS вне ptrace sandbox |
+| SDL ASan/UBSan, `detect_leaks=0` | 4/4 PASS и capture PASS; это не LSan PASS |
+| SDL ASan/UBSan/LSan, `detect_leaks=1` | 3/4; native_cpp FAIL: 2942 bytes / 34 allocations из SDL_Init |
+
+Отдельная программа без Lacon воспроизвела ту же утечку. Полный stack unwinding показывает SDL_Init; динамически выгруженные frames обозначены unknown module. `LD_DEBUG=libs` показывает загрузку/выгрузку libdbus и libudev, но конкретный виновный модуль не доказан. Изменение `SDL_IM_MODULE=none` не устраняет сбой. Логи [SDL capture](docs/cpp-core/recheck/sdl-capture-lsan.log) и [SDL-only](docs/cpp-core/recheck/sdl-only-lsan.log) сохранены без локальных путей. Минимальное воспроизведение:
+
+```c
+#include <SDL.h>
+int main(void) {
+    if(SDL_Init(SDL_INIT_VIDEO) != 0) return 2;
+    SDL_Quit();
+    return 0;
+}
+```
+
+Сохранить как `build/sdl_lifetime_probe.c`, собрать `gcc-12 -fsanitize=address,undefined -g build/sdl_lifetime_probe.c $(pkg-config --cflags --libs sdl2) -o build/sdl_lifetime_probe`; запустить `SDL_VIDEODRIVER=dummy ASAN_OPTIONS=detect_leaks=1:fast_unwind_on_malloc=0 build/sdl_lifetime_probe` вне ptrace. Это внешний blocker полного чистого LSan-прогона, не основание подавлять утечки в тестах проекта.
+
+Новые [native](docs/cpp-core/recheck/native.log) и [reference](docs/cpp-core/recheck/reference.log) логи не заменяют исторические измерения: другая машина/toolchain. `sizeof` четырёх классов и весь tree.csv совпали; native scene usable heap теперь 960 bytes (ранее 944), ASan requested — 853. Числа вызовов остались 11 malloc / 8 realloc; live после deinit — 0. Config hash совпал с сохранённым; usable size зависит от allocator и истории размещения. Размеры архивов и суммы text/data/bss сохранены рядом с manifest; изменение размеров относительно GCC 9.4 не является измерением эффекта исправления. ARM и видимое окно в этой сессии не проверялись.
